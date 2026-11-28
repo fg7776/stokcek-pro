@@ -1,0 +1,3445 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StokCek Pro v3 — Master Katalog & SO Harian (5K SKU Edition)</title>
+    
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Html5-QRCode Universal Mobile Barcode Scanner -->
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <!-- JsBarcode High-Contrast Scannable Barcode Generator -->
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f1f5f9;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        #html5QrReader video {
+            border-radius: 1rem !important;
+            object-fit: cover !important;
+        }
+
+        /* ================================================================
+           STOKCEK PRO — DARK THEME + EXPIRED/RETUR ENGINE
+           ================================================================ */
+        body.dark-theme { background:#070b14 !important; color:#e5e7eb !important; }
+        body.dark-theme .bg-white:not(#modalBarcodeViewer):not(#modalBarcodeViewer *) { background:#111827 !important; }
+        body.dark-theme .bg-slate-50, body.dark-theme .bg-slate-100 { background:#0f172a !important; }
+        body.dark-theme .bg-slate-200 { background:#1e293b !important; }
+        body.dark-theme .border-slate-100, body.dark-theme .border-slate-200, body.dark-theme .border-slate-300 { border-color:#263244 !important; }
+        body.dark-theme .text-slate-900, body.dark-theme .text-slate-800, body.dark-theme .text-slate-700 { color:#f1f5f9 !important; }
+        body.dark-theme .text-slate-600 { color:#cbd5e1 !important; }
+        body.dark-theme .text-slate-500, body.dark-theme .text-slate-400 { color:#94a3b8 !important; }
+        body.dark-theme input, body.dark-theme select, body.dark-theme textarea {
+            background:#0b1220 !important; color:#f8fafc !important; border-color:#334155 !important;
+        }
+        body.dark-theme input::placeholder, body.dark-theme textarea::placeholder { color:#64748b !important; }
+        body.dark-theme .shadow-2xs, body.dark-theme .shadow-sm { box-shadow:0 8px 24px rgba(0,0,0,.24) !important; }
+        body.dark-theme .hover\:bg-slate-100:hover, body.dark-theme .hover\:bg-slate-200:hover { background:#1e293b !important; }
+        body.dark-theme .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color:#263244 !important; }
+        body.dark-theme .bg-amber-50, body.dark-theme .bg-amber-50\/70, body.dark-theme .bg-amber-50\/80 { background:#2b2110 !important; }
+        body.dark-theme .bg-emerald-50, body.dark-theme .bg-emerald-50\/70 { background:#08251c !important; }
+        body.dark-theme .bg-rose-50, body.dark-theme .bg-rose-50\/70 { background:#2a1118 !important; }
+        body.dark-theme .bg-indigo-50, body.dark-theme .bg-indigo-50\/80 { background:#111b35 !important; }
+        body.dark-theme .bg-purple-50 { background:#211334 !important; }
+        body.dark-theme .text-amber-900, body.dark-theme .text-amber-950 { color:#fde68a !important; }
+        body.dark-theme .text-emerald-950 { color:#a7f3d0 !important; }
+        body.dark-theme .text-rose-950 { color:#fecdd3 !important; }
+        body.dark-theme .text-indigo-900 { color:#c7d2fe !important; }
+        body.dark-theme .text-purple-800 { color:#d8b4fe !important; }
+        body.dark-theme .bg-gradient-to-r.from-slate-900 { color:#fff; }
+        body.dark-theme .expired-card { background:#160d12 !important; border-color:#ef4444 !important; }
+        .expiry-badge { display:inline-flex; align-items:center; gap:.35rem; padding:.2rem .5rem; border-radius:.5rem; font-size:10px; font-weight:800; }
+        .expiry-ok { color:#86efac; background:#052e1a; border:1px solid #166534; }
+        .expiry-warn { color:#fde68a; background:#3b2a05; border:1px solid #a16207; }
+        .expiry-danger { color:#fecaca; background:#450a0a; border:1px solid #dc2626; }
+        .expiry-row { display:grid; grid-template-columns:1fr 90px 34px; gap:.5rem; align-items:center; }
+
+    </style>
+</head>
+<body class="dark-theme text-slate-800 antialiased pb-24 md:pb-12">
+
+    <!-- ===================================================================== -->
+    <!-- TOP STICKY NAVIGATION & MODE BAR -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-30 bg-slate-900 text-white border-b border-slate-800 shadow-md">
+        <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+            <!-- Brand & Database Capacity -->
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-lg shadow-brand-600/30 shrink-0">
+                    <i data-lucide="boxes" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-display font-extrabold text-base sm:text-lg tracking-tight leading-none truncate">StokCek Pro <span class="text-brand-400">v3</span></h1>
+                        <span id="dbCapacityBadge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-slate-800 text-emerald-400 border border-slate-700">
+                            0 SKU Master
+                        </span>
+                    </div>
+                    <p id="headerSubInfo" class="text-[11px] text-slate-400 mt-0.5 truncate">Master Katalog Permanen • Sesi SO Harian</p>
+                </div>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <!-- Delete Simulation Data Button -->
+                <button id="btnHeaderClearSim" onclick="clearSimulationDataOnly()" title="Hapus Semua Data Simulasi"
+                    class="hidden items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-extrabold bg-rose-600 hover:bg-rose-500 text-white shadow-sm transition-all active:scale-95">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    <span class="hidden md:inline">Hapus Simulasi (<span id="simCountHeader">0</span>)</span>
+                    <span class="md:hidden">Hapus Sim</span>
+                </button>
+
+                <!-- Camera Barcode Scanner Button -->
+                <button onclick="openScannerModal()" title="Scan Barcode Kamera HP / Foto"
+                    class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-all active:scale-95">
+                    <i data-lucide="scan-barcode" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Scan Barcode</span>
+                </button>
+
+                <!-- Saved Barcode Images Vault Button -->
+                <button onclick="openBarcodeVaultModal()" title="Brankas Gambar Barcode Tersimpan untuk Scan PC"
+                    class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-purple-600 hover:bg-purple-500 text-white shadow-sm transition-all active:scale-95">
+                    <i data-lucide="qr-code" class="w-4 h-4"></i>
+                    <span class="hidden lg:inline">Gambar Barcode</span>
+                    <span id="savedBarcodeCountBadge" class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-purple-900/80 text-purple-100">0</span>
+                </button>
+
+                <!-- Blind Mode Toggle -->
+                <button id="btnToggleBlind" onclick="toggleBlindMode()" title="Mode Hitung Buta (Sembunyikan Stok PC)"
+                    class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold border transition-all active:scale-95 bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700">
+                    <i id="blindIcon" data-lucide="eye" class="w-4 h-4"></i>
+                    <span id="blindLabel" class="hidden lg:inline">Stok PC: Tampil</span>
+                </button>
+
+                <!-- Import LibreOffice / Excel / Merge Button -->
+                <button onclick="openModal('modalImport')" 
+                    class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-brand-600 hover:bg-brand-500 text-white shadow-sm transition-all active:scale-95">
+                    <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Import / Gabung</span>
+                    <span class="sm:hidden">Import</span>
+                </button>
+
+                <!-- Session & Export Modal -->
+                <button onclick="openModal('modalExport')" title="Sesi SO Baru, Laporan WA & Backup Tim"
+                    class="p-2 rounded-xl bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700 transition-all active:scale-95">
+                    <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Primary Workspace Tabs -->
+        <div class="max-w-7xl mx-auto px-3 sm:px-5 bg-slate-950/60 border-t border-slate-800/80 flex items-center gap-1 overflow-x-auto no-scrollbar">
+            <button onclick="switchMainTab('opname')" id="tabOpname"
+                class="main-tab flex items-center gap-2 px-3.5 py-2.5 text-xs font-bold border-b-2 border-brand-500 text-white whitespace-nowrap transition-all">
+                <i data-lucide="clipboard-list" class="w-4 h-4 text-brand-400"></i>
+                <span>1. Cek Fisik & Master</span>
+                <span id="tabBadgeAll" class="px-1.5 py-0.5 rounded-md text-[10px] bg-slate-800 text-slate-300">0</span>
+            </button>
+
+            <button onclick="switchMainTab('pc_queue')" id="tabPcQueue"
+                class="main-tab flex items-center gap-2 px-3.5 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition-all">
+                <i data-lucide="monitor-check" class="w-4 h-4 text-amber-400"></i>
+                <span>2. Antrean Cek PLU PC</span>
+                <span id="tabBadgeQueue" class="px-1.5 py-0.5 rounded-md text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30">0</span>
+            </button>
+
+            <button onclick="switchMainTab('team_pic')" id="tabTeamPic"
+                class="main-tab flex items-center gap-2 px-3.5 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition-all">
+                <i data-lucide="users" class="w-4 h-4 text-emerald-400"></i>
+                <span>3. Progres 5 PIC & Modis</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN WORKSPACE -->
+    <!-- ===================================================================== -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-5 pt-4 space-y-4">
+
+        <!-- Simulation Banner -->
+        <div id="simulationBanner" class="hidden bg-rose-50 border border-rose-300 rounded-2xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-2xs">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="flask-conical" class="w-4 h-4"></i>
+                </div>
+                <div>
+                    <h3 class="text-xs sm:text-sm font-extrabold text-rose-950">Sedang Memuat <span id="simBannerCount">0</span> Data Simulasi</h3>
+                    <p class="text-[11px] text-rose-800">Data asli yang kamu input manual tetap aman dan tidak akan ikut terhapus saat tombol hapus simulasi ditekan.</p>
+                </div>
+            </div>
+            <button onclick="clearSimulationDataOnly()" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold rounded-xl shrink-0 flex items-center justify-center gap-1.5 shadow-xs active:scale-95">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                <span>Hapus Data Simulasi</span>
+            </button>
+        </div>
+
+        <!-- Blind Mode Alert Banner -->
+        <div id="blindBanner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-3 flex items-center justify-between gap-3 shadow-2xs">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="eye-off" class="w-4 h-4"></i>
+                </div>
+                <div>
+                    <h3 class="text-xs sm:text-sm font-bold text-amber-950">Mode Hitung Buta Aktif (Stok Komputer Disembunyikan)</h3>
+                    <p class="text-[11px] text-amber-800">Fokus hitung fisik di rak dulu. Klik <b>"Cek PC"</b> pada barang menipis/ragu.</p>
+                </div>
+            </div>
+            <button onclick="toggleBlindMode()" class="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-xl shrink-0">
+                Tampilkan
+            </button>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- VIEW 1: HITUNG FISIK MODIS (MAIN OPNAME LIST) -->
+        <!-- ================================================================= -->
+        <div id="viewOpname" class="space-y-4">
+            
+            <!-- Session Concept Info & Quick New SO Session Trigger -->
+            <section class="bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-2xl p-3.5 sm:p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="space-y-1">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2 py-0.5 rounded-md bg-brand-500/20 text-brand-300 border border-brand-500/30 text-[10px] font-extrabold uppercase tracking-wider">
+                            Master Katalog Permanen + Sesi SO Harian
+                        </span>
+                        <span id="sessionDateBadge" class="text-[11px] text-slate-300 font-semibold"></span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed max-w-3xl">
+                        <b>Master Barang (PLU, Barcode, Nama, Modis)</b> tersimpan selamanya. Jika beberapa hari lagi ingin cek ulang (misal odol yang dulu 5 sekarang sisa 1), klik <b>"Mulai Sesi SO Baru"</b>: angka cek hari ini di-reset, tapi riwayat SO terakhir tetap tampil sebagai patokan!
+                    </p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="startNewSoSessionConfirm()" id="btnNewSoSession"
+                        class="px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition-all active:scale-95">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span>Mulai Sesi SO Baru (Reset Angka Cek)</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- KPI Summary Strip -->
+            <section class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                <!-- Master Katalog & Sesi Progress -->
+                <div class="col-span-2 sm:col-span-1 bg-white p-3 rounded-2xl border border-slate-200 shadow-2xs">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-slate-500 uppercase">Sesi Cek Hari Ini</span>
+                        <span id="statSessionPercent" class="text-[11px] font-extrabold text-brand-600 bg-brand-50 px-1.5 py-0.5 rounded-md">0%</span>
+                    </div>
+                    <div class="mt-1.5 flex items-baseline gap-1">
+                        <span id="statCounted" class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">0</span>
+                        <span class="text-[11px] text-slate-500">/ <span id="statTotalSku">0</span> SKU Master</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-1.5 rounded-full mt-2 overflow-hidden">
+                        <div id="statProgressBar" class="bg-brand-600 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Klop -->
+                <div onclick="setStatusFilter('match')" class="cursor-pointer bg-white hover:border-emerald-400 p-3 rounded-2xl border border-slate-200 shadow-2xs transition-all">
+                    <div class="flex items-center justify-between text-emerald-600">
+                        <span class="text-[11px] font-bold uppercase">Klop (Pas)</span>
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    </div>
+                    <div class="mt-1 flex items-baseline justify-between">
+                        <span id="statMatch" class="font-display text-xl sm:text-2xl font-extrabold text-emerald-700">0</span>
+                        <span class="text-[10px] text-slate-400">SKU</span>
+                    </div>
+                    <p class="text-[10px] text-slate-500 mt-0.5">Fisik = Komputer</p>
+                </div>
+
+                <!-- Selisih Minus -->
+                <div onclick="setStatusFilter('minus')" class="cursor-pointer bg-rose-50/70 hover:border-rose-400 p-3 rounded-2xl border border-rose-200 shadow-2xs transition-all">
+                    <div class="flex items-center justify-between text-rose-600">
+                        <span class="text-[11px] font-bold uppercase">Selisih Minus</span>
+                        <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+                    </div>
+                    <div class="mt-1 flex items-baseline justify-between">
+                        <span id="statMinusCount" class="font-display text-xl sm:text-2xl font-extrabold text-rose-700">0</span>
+                        <span id="statMinusQty" class="text-[11px] font-bold text-rose-700 bg-rose-100 px-1.5 py-0.5 rounded-md">0 pcs</span>
+                    </div>
+                    <p class="text-[10px] text-rose-700/80 mt-0.5 font-medium">Klik untuk filter</p>
+                </div>
+
+                <!-- Selisih Plus -->
+                <div onclick="setStatusFilter('plus')" class="cursor-pointer bg-amber-50/70 hover:border-amber-400 p-3 rounded-2xl border border-amber-200 shadow-2xs transition-all">
+                    <div class="flex items-center justify-between text-amber-600">
+                        <span class="text-[11px] font-bold uppercase">Selisih Plus</span>
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                    </div>
+                    <div class="mt-1 flex items-baseline justify-between">
+                        <span id="statPlusCount" class="font-display text-xl sm:text-2xl font-extrabold text-amber-700">0</span>
+                        <span id="statPlusQty" class="text-[11px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded-md">+0 pcs</span>
+                    </div>
+                    <p class="text-[10px] text-amber-800/80 mt-0.5 font-medium">Fisik > Komputer</p>
+                </div>
+
+                <!-- Antrean Cek PC -->
+                <div onclick="switchMainTab('pc_queue')" class="cursor-pointer bg-indigo-50/80 hover:border-indigo-400 p-3 rounded-2xl border border-indigo-200 shadow-2xs transition-all">
+                    <div class="flex items-center justify-between text-indigo-700">
+                        <span class="text-[11px] font-bold uppercase">Antrean Cek PC</span>
+                        <i data-lucide="monitor-check" class="w-4 h-4"></i>
+                    </div>
+                    <div class="mt-1 flex items-baseline justify-between">
+                        <span id="statQueueCount" class="font-display text-xl sm:text-2xl font-extrabold text-indigo-800">0</span>
+                        <span class="text-[10px] font-bold text-indigo-600 underline">Buka →</span>
+                    </div>
+                    <p class="text-[10px] text-indigo-700/80 mt-0.5 font-medium">Siap tembak PLU</p>
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- EXECUTIVE DISCREPANCY BOARD (INSTANT MINUS & PLUS SUMMARY) -->
+            <!-- ============================================================= -->
+            <section id="executiveDiscrepancyPanel" class="hidden bg-white rounded-2xl border-2 border-rose-200 shadow-sm overflow-hidden">
+                <div class="px-4 py-3 bg-gradient-to-r from-rose-50 via-white to-amber-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <div class="w-7 h-7 rounded-lg bg-rose-600 text-white flex items-center justify-center shrink-0">
+                            <i data-lucide="list-checks" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-display text-sm font-extrabold text-slate-900">Ringkasan Instan Barang Selisih (Tanpa Scroll Panjang)</h2>
+                            <p class="text-[11px] text-slate-500">Otomatis merangkum barang Minus & Plus yang sudah ketahuan</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button onclick="copyMinusOnlyWhatsApp()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-2xs active:scale-95">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span>Salin Daftar Minus ke WA</span>
+                        </button>
+                        <button onclick="toggleDiscrepancyDrawer()" id="btnToggleDiscrepancyDrawer" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1">
+                            <span id="drawerToggleText">Sembunyikan</span>
+                            <i id="drawerToggleIcon" data-lucide="chevron-up" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="executiveDiscrepancyBody" class="p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-2 gap-3 bg-slate-50/50">
+                    <!-- Column 1: MINUS ITEMS -->
+                    <div class="bg-white rounded-xl border border-rose-200 overflow-hidden flex flex-col">
+                        <div class="px-3 py-2 bg-rose-600 text-white flex items-center justify-between">
+                            <span class="text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5">
+                                <i data-lucide="trending-down" class="w-4 h-4"></i>
+                                Daftar Barang MINUS (<span id="execMinusBadge">0</span>)
+                            </span>
+                            <span class="text-[10px] font-semibold text-rose-100">Urut Minus Terbesar</span>
+                        </div>
+                        <div id="execMinusList" class="divide-y divide-slate-100 max-h-60 overflow-y-auto text-xs"></div>
+                    </div>
+
+                    <!-- Column 2: PLUS ITEMS -->
+                    <div class="bg-white rounded-xl border border-amber-200 overflow-hidden flex flex-col">
+                        <div class="px-3 py-2 bg-amber-500 text-white flex items-center justify-between">
+                            <span class="text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5">
+                                <i data-lucide="trending-up" class="w-4 h-4"></i>
+                                Daftar Barang PLUS (<span id="execPlusBadge">0</span>)
+                            </span>
+                            <span class="text-[10px] font-semibold text-amber-100">Fisik Lebih dari PC</span>
+                        </div>
+                        <div id="execPlusList" class="divide-y divide-slate-100 max-h-60 overflow-y-auto text-xs"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Multi-Dimensional Filter & Search Bar -->
+            <section class="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-3">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
+                    <!-- Instant Search -->
+                    <div class="md:col-span-5 relative">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="searchInput" oninput="handleSearch(this.value)" 
+                            placeholder="Cari PLU, Barcode, atau Nama Barang..." 
+                            class="w-full pl-10 pr-9 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
+                        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                            <i data-lucide="x-circle" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- Filter Modis / Rak -->
+                    <div class="md:col-span-3">
+                        <select id="filterModisSelect" onchange="handleModisFilter(this.value)" aria-label="Filter Modis atau Rak"
+                            class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <option value="ALL">Semua Modis / Rak</option>
+                        </select>
+                    </div>
+
+                    <!-- Filter PIC (5 Anak Toko) -->
+                    <div class="md:col-span-2">
+                        <select id="filterPicSelect" onchange="handlePicFilter(this.value)" aria-label="Filter PIC Penanggung Jawab"
+                            class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <option value="ALL">Semua PIC</option>
+                        </select>
+                    </div>
+
+                    <!-- Quick Add 1 Item -->
+                    <div class="md:col-span-2">
+                        <button onclick="openAddManualModal()" 
+                            class="w-full h-full flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition-all active:scale-95">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            <span>Tambah SKU</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Status Filter Pills & Sort -->
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+                        <button data-status="all" onclick="setStatusFilter('all')" class="status-pill px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-900 text-white">
+                            Semua (<span id="pillAll">0</span>)
+                        </button>
+                        <button data-status="uncounted" onclick="setStatusFilter('uncounted')" class="status-pill px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-slate-200">
+                            Belum Dicek (<span id="pillUncounted">0</span>)
+                        </button>
+                        <button data-status="flagged" onclick="setStatusFilter('flagged')" class="status-pill px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-indigo-50 text-indigo-700 hover:bg-indigo-100">
+                            Antrean Cek PC (<span id="pillFlagged">0</span>)
+                        </button>
+                        <button data-status="minus" onclick="setStatusFilter('minus')" class="status-pill px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-rose-50 text-rose-700 hover:bg-rose-100">
+                            Minus (<span id="pillMinus">0</span>)
+                        </button>
+                        <button data-status="plus" onclick="setStatusFilter('plus')" class="status-pill px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-amber-50 text-amber-700 hover:bg-amber-100">
+                            Plus (<span id="pillPlus">0</span>)
+                        </button>
+                        <button data-status="match" onclick="setStatusFilter('match')" class="status-pill px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-emerald-50 text-emerald-700 hover:bg-emerald-100">
+                            Klop (<span id="pillMatch">0</span>)
+                        </button>
+                    </div>
+
+                    <select id="sortSelect" onchange="handleSort(this.value)" aria-label="Urutkan"
+                        class="hidden lg:block text-xs font-semibold text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5">
+                        <option value="default">Urutan Default</option>
+                        <option value="oldest_checked">Terlama Tidak Dicek (Prioritas Pantau)</option>
+                        <option value="diff_asc">Selisih Minus Terbesar</option>
+                        <option value="diff_desc">Selisih Plus Terbesar</option>
+                        <option value="modis">Urut per Modis</option>
+                        <option value="name_asc">Nama A - Z</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Empty State Onboarding -->
+            <div id="emptyState" class="hidden bg-white rounded-3xl border border-dashed border-slate-300 p-6 sm:p-10 text-center space-y-5">
+                <div class="w-16 h-16 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto">
+                    <i data-lucide="database-zap" class="w-8 h-8"></i>
+                </div>
+                <div class="max-w-xl mx-auto space-y-2">
+                    <h2 class="font-display text-xl font-extrabold text-slate-900">Mulai Bangun Master Katalog Barang Toko</h2>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Buka file Excel lama lewat LibreOffice (<code class="px-1.5 py-0.5 bg-slate-100 rounded text-xs font-mono text-slate-800">start-process "soffice"</code>), lalu <b>Copy-Paste</b> per Modis ke sini. Data Master (PLU, Barcode, Nama, Modis) akan tersimpan permanen di HP-mu!
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button onclick="openModal('modalImport')" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-md flex items-center justify-center gap-2">
+                        <i data-lucide="clipboard-paste" class="w-4 h-4"></i>
+                        <span>Import Data dari LibreOffice / Excel</span>
+                    </button>
+                    <button onclick="generate500DemoItems()" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-md flex items-center justify-center gap-2">
+                        <i data-lucide="zap" class="w-4 h-4"></i>
+                        <span>Muat Data Simulasi (5 Modis)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Items List Container -->
+            <section id="itemsContainer" class="space-y-3"></section>
+
+            <!-- Pagination Controls -->
+            <div id="paginationBar" class="hidden bg-white p-3 rounded-2xl border border-slate-200 flex items-center justify-between gap-2">
+                <span id="paginationInfo" class="text-xs font-semibold text-slate-600">Menampilkan 1 - 50 dari 0 barang</span>
+                <div class="flex items-center gap-1.5">
+                    <button id="btnPrevPage" onclick="changePage(-1)" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-xs font-bold text-slate-700">
+                        ← Sebelumnya
+                    </button>
+                    <button id="btnNextPage" onclick="changePage(1)" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-xs font-bold text-white">
+                        Berikutnya →
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- VIEW 2: ANTREAN CEK PLU KOMPUTER (1-PER-1 TRIAGE MODE) -->
+        <!-- ================================================================= -->
+        <div id="viewPcQueue" class="hidden space-y-4">
+            <div class="bg-indigo-900 text-white p-4 sm:p-5 rounded-2xl shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-1">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider">Mode Komputer Toko</span>
+                        <span class="text-xs text-indigo-200">Hemat Waktu Cek PLU</span>
+                    </div>
+                    <h2 class="font-display text-lg sm:text-xl font-extrabold">Antrean Cek PLU 1-per-1</h2>
+                    <p class="text-xs text-indigo-200 max-w-2xl">
+                        Hanya berisi barang yang fisiknya menipis, berubah drastis dari SO terakhir, atau ditandai <b>"Cek PC"</b>. Ketik PLU di komputer toko, masukkan stok PC saat ini, lalu klik <b>Selesai</b>.
+                    </p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="autoFlagSuspiciousItems()" class="px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 shadow-sm">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>Otomatis Tandai Fisik ≤ 3 / Selisih</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Queue List Container -->
+            <div id="pcQueueContainer" class="space-y-3"></div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- VIEW 3: PROGRES 5 PIC & MODIS -->
+        <!-- ================================================================= -->
+        <div id="viewTeamPic" class="hidden space-y-4">
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                    <div>
+                        <h2 class="font-display text-lg font-extrabold text-slate-900">Pembagian Tugas 5 PIC & Progress per Modis</h2>
+                        <p class="text-xs text-slate-500">Pantau kecepatan masing-masing penanggung jawab rak</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="copyWhatsAppSummary()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm shrink-0">
+                            <i data-lucide="share" class="w-4 h-4"></i>
+                            <span>Salin Laporan Semua PIC ke WA</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PIC Cards Grid -->
+                <div id="picStatsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+
+                <!-- Modis Breakdown Table -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs">
+                    <div class="px-4 py-3 bg-slate-50 border-b border-slate-200">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Rincian Progress per Modis / Rak</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-50/70 text-slate-500 border-b border-slate-200">
+                                    <th class="py-2.5 px-3 font-bold">Modis / Rak</th>
+                                    <th class="py-2.5 px-3 font-bold">PIC</th>
+                                    <th class="py-2.5 px-3 font-bold text-center">Total SKU</th>
+                                    <th class="py-2.5 px-3 font-bold text-center">Dicek</th>
+                                    <th class="py-2.5 px-3 font-bold text-center text-rose-600">Minus</th>
+                                    <th class="py-2.5 px-3 font-bold text-center text-amber-600">Plus</th>
+                                    <th class="py-2.5 px-3 font-bold text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="modisBreakdownBody" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Floating Bottom Bar on Mobile -->
+    <div class="fixed bottom-0 inset-x-0 z-20 md:hidden bg-slate-900 text-white border-t border-slate-800 px-3 py-2 flex items-center justify-between gap-2 shadow-xl">
+        <button onclick="openScannerModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold active:scale-95">
+            <i data-lucide="scan-barcode" class="w-4 h-4"></i>
+            <span>Scan</span>
+        </button>
+        <div class="flex items-center gap-3 text-center">
+            <div>
+                <span class="text-[9px] uppercase text-slate-400 block">Antrean PC</span>
+                <span id="mobQueueCount" class="text-xs font-extrabold text-amber-400">0</span>
+            </div>
+            <div class="h-5 w-px bg-slate-700"></div>
+            <div>
+                <span class="text-[9px] uppercase text-slate-400 block">Minus</span>
+                <span id="mobMinusCount" class="text-xs font-extrabold text-rose-400">0</span>
+            </div>
+        </div>
+        <button onclick="openModal('modalExport')" class="px-3.5 py-2 rounded-xl bg-brand-600 text-white text-xs font-extrabold flex items-center gap-1.5 active:scale-95">
+            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+            <span>Sesi / Sync</span>
+        </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: UNIVERSAL CAMERA + PHOTO BARCODE SCANNER -->
+    <!-- ===================================================================== -->
+    <div id="modalScanner" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 text-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
+            <div class="px-4 py-3.5 border-b border-slate-800 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="scan-barcode" class="w-5 h-5 text-emerald-400"></i>
+                    <h2 class="font-display text-base font-extrabold">Scan Barcode HP</h2>
+                </div>
+                <button onclick="closeScannerModal()" class="p-1.5 rounded-xl bg-slate-800 text-slate-300 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-4 space-y-4 overflow-y-auto">
+                <!-- Live Html5-QRCode Reader Box -->
+                <div class="space-y-2">
+                    <div id="html5QrReader" class="w-full rounded-2xl overflow-hidden bg-black border border-slate-700 min-h-[200px]"></div>
+                    <p id="scannerStatusText" class="text-center text-[11px] text-slate-300">
+                        Memulai kamera belakang HP...
+                    </p>
+                </div>
+
+                <!-- Guaranteed Fallback: Native Camera Photo Capture -->
+                <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-3 space-y-2">
+                    <p class="text-[11px] text-slate-300 leading-snug">
+                        <b>Kamera live tidak muncul di HP-mu?</b> Gunakan tombol di bawah untuk membuka aplikasi Kamera bawaan HP dan jepret barcode:
+                    </p>
+                    <label class="cursor-pointer w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm active:scale-95">
+                        <i data-lucide="camera" class="w-4 h-4"></i>
+                        <span>Jepret Foto Barcode (Kamera HP)</span>
+                        <input type="file" id="barcodePhotoInput" accept="image/*" capture="environment" onchange="handleBarcodePhotoFile(event)" class="hidden">
+                    </label>
+                    <div id="html5QrFileDecoder" class="hidden"></div>
+                </div>
+
+                <!-- Manual / Bluetooth Scanner Input -->
+                <form onsubmit="handleManualBarcodeSubmit(event)" class="space-y-2 pt-2 border-t border-slate-800">
+                    <label class="block text-[11px] font-bold uppercase text-slate-400">Atau Ketik / Tembak Barcode / PLU Manual:</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="manualBarcodeInput" placeholder="Ketik PLU atau Barcode..." 
+                            class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm font-mono text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">
+                            Scan & Buat Gambar
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Auto-open Generated Barcode Card Toggle -->
+                <div class="flex items-center justify-between bg-slate-800/70 px-3 py-2 rounded-xl border border-slate-700">
+                    <label for="chkAutoOpenBarcodeImg" class="text-[11px] text-slate-200 font-semibold cursor-pointer">
+                        Otomatis tampilkan & simpan gambar barcode setelah scan
+                    </label>
+                    <input type="checkbox" id="chkAutoOpenBarcodeImg" checked class="w-4 h-4 rounded text-emerald-500">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1B: KARTU GAMBAR BARCODE SIAP SCAN (HIGH-CONTRAST SCANNER CARD) -->
+    <!-- ===================================================================== -->
+    <div id="modalBarcodeViewer" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border border-slate-200 flex flex-col">
+            <div class="px-4 py-3.5 bg-slate-900 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="barcode" class="w-5 h-5 text-emerald-400"></i>
+                    <div>
+                        <h2 class="font-display text-sm sm:text-base font-extrabold leading-none">Kartu Gambar Barcode Siap Scan</h2>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Arahkan scanner komputer toko langsung ke layar HP</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('modalBarcodeViewer')" class="p-1.5 rounded-xl bg-slate-800 text-slate-300 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-4 bg-slate-50">
+                <!-- Switch Barcode vs PLU if both exist -->
+                <div id="barcodeCodeSwitcher" class="hidden grid-cols-2 gap-1.5 bg-slate-200 p-1 rounded-xl">
+                    <button type="button" id="btnSwitchToEan" onclick="switchActiveBarcodeMode('barcode')"
+                        class="py-1.5 px-3 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-2xs">
+                        Barcode EAN
+                    </button>
+                    <button type="button" id="btnSwitchToPlu" onclick="switchActiveBarcodeMode('plu')"
+                        class="py-1.5 px-3 rounded-lg text-xs font-extrabold text-slate-600">
+                        Kode PLU Toko
+                    </button>
+                </div>
+
+                <!-- Pure White High-Contrast Scanner Target Box -->
+                <div class="bg-white border-2 border-slate-300 rounded-2xl p-4 shadow-inner flex flex-col items-center justify-center text-center space-y-2">
+                    <div class="w-full flex items-center justify-between text-[10px] font-bold text-slate-500 border-b border-slate-100 pb-1.5">
+                        <span id="viewerModisBadge" class="bg-brand-50 text-brand-700 px-2 py-0.5 rounded">Modis</span>
+                        <span id="viewerSavedStatus" class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded flex items-center gap-1">
+                            ✓ Tersimpan di Brankas
+                        </span>
+                    </div>
+
+                    <h3 id="viewerItemName" class="font-display font-extrabold text-sm sm:text-base text-slate-950 line-clamp-2 pt-1">
+                        Nama Barang
+                    </h3>
+
+                    <!-- Crisp Canvas Barcode -->
+                    <div class="w-full overflow-x-auto flex justify-center py-2 bg-white">
+                        <canvas id="activeBarcodeCanvas" class="max-w-full h-auto bg-white"></canvas>
+                    </div>
+
+                    <p id="viewerCodeCaption" class="font-mono text-xs font-extrabold tracking-widest text-slate-800 bg-slate-100 px-3 py-1 rounded-lg select-all">
+                        000000000000
+                    </p>
+                </div>
+
+                <!-- Action Buttons: Download PNG, Register SKU (if new), Open Vault -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <button type="button" onclick="downloadActiveBarcodePng()"
+                        class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm active:scale-95">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>Simpan Gambar (.PNG)</span>
+                    </button>
+
+                    <button type="button" id="btnRegisterMissingSkuFromViewer" onclick="registerMissingBarcodeToMaster()"
+                        class="hidden w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm active:scale-95">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <span>Daftarkan ke Master SKU</span>
+                    </button>
+
+                    <button type="button" id="btnOpenVaultFromViewer" onclick="closeModal('modalBarcodeViewer'); openBarcodeVaultModal();"
+                        class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm active:scale-95">
+                        <i data-lucide="images" class="w-4 h-4"></i>
+                        <span>Brankas Barcode (<span id="viewerVaultTotal">0</span>)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1C: BRANKAS GAMBAR BARCODE TERSIMPAN (SAVED BARCODE GALLERY) -->
+    <!-- ===================================================================== -->
+    <div id="modalBarcodeVault" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full sm:max-w-3xl rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 max-h-[92vh] flex flex-col overflow-hidden">
+            <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-purple-600 text-white flex items-center justify-center">
+                        <i data-lucide="qr-code" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-display text-base sm:text-lg font-extrabold leading-none">Brankas Gambar Barcode Hasil Scan</h2>
+                        <p class="text-[11px] text-slate-300 mt-1">Kumpulan gambar barcode siap tembak scanner komputer atau download PNG</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('modalBarcodeVault')" class="p-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 shrink-0">
+                <div class="relative flex-1">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="vaultSearchInput" oninput="renderBarcodeVaultGrid()" placeholder="Cari nama barang, PLU, atau kode barcode tersimpan..."
+                        class="w-full pl-9 pr-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="closeModal('modalBarcodeVault'); openScannerModal();"
+                        class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5">
+                        <i data-lucide="scan-barcode" class="w-4 h-4"></i>
+                        <span>Scan Baru</span>
+                    </button>
+                    <button onclick="clearAllSavedBarcodes()"
+                        class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold">
+                        Kosongkan
+                    </button>
+                </div>
+            </div>
+
+            <div id="barcodeVaultGrid" class="p-4 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-100/70"></div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: IMPORT LIBREOFFICE (`soffice`) / EXCEL / MERGE JSON -->
+    <!-- ===================================================================== -->
+    <div id="modalImport" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full sm:max-w-2xl rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 max-h-[92vh] flex flex-col overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                <div>
+                    <h2 class="font-display text-lg font-extrabold text-slate-900">Import Master Katalog & Gabung Tim</h2>
+                    <p class="text-xs text-slate-500">Cicil database per Modis dari LibreOffice (`soffice`) atau gabungkan file JSON tim</p>
+                </div>
+                <button onclick="closeModal('modalImport')" class="p-2 rounded-xl text-slate-400 hover:text-slate-700">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-5">
+                <!-- Fast Tools Row -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <label class="cursor-pointer flex items-center justify-center gap-2 p-3 rounded-2xl bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-200 text-xs font-bold transition-all">
+                        <i data-lucide="file-spreadsheet" class="w-4 h-4 text-brand-600"></i>
+                        <span>Upload CSV / TSV</span>
+                        <input type="file" accept=".csv,.tsv,.txt" onchange="handleSpreadsheetFileUpload(event)" class="hidden">
+                    </label>
+
+                    <label class="cursor-pointer flex items-center justify-center gap-2 p-3 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold transition-all">
+                        <i data-lucide="git-merge" class="w-4 h-4 text-indigo-600"></i>
+                        <span>Gabung JSON PIC Lain</span>
+                        <input type="file" accept=".json" onchange="handleJsonMergeUpload(event)" class="hidden">
+                    </label>
+
+                    <button onclick="generate500DemoItems(); closeModal('modalImport');" 
+                        class="flex items-center justify-center gap-2 p-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition-all">
+                        <i data-lucide="zap" class="w-4 h-4 text-emerald-600"></i>
+                        <span>Muat Data Simulasi</span>
+                    </button>
+                </div>
+
+                <!-- Default Modis & PIC Tagging -->
+                <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-2.5">
+                    <p class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wider">Label Modis & Penanggung Jawab (Untuk Data Paste di Bawah):</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Modis / Rak</label>
+                            <input type="text" id="importDefaultModis" placeholder="Contoh: Modis 01 - Rokok & Susu" 
+                                class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-900">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">PIC Penanggung Jawab (1-5)</label>
+                            <input type="text" id="importDefaultPic" placeholder="Contoh: Andi (PIC 1)" 
+                                class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-900">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paste from LibreOffice (`soffice`) -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-xs font-extrabold text-slate-800">Copy-Paste Langsung dari LibreOffice (`soffice`) / Excel</label>
+                        <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">Auto-Merge PLU</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 leading-relaxed">
+                        Blok kolom <b>PLU, Barcode, Nama Barang, Stok</b> (atau <b>PLU, Nama Barang, Stok</b>) di LibreOffice Calc, tekan <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded text-[10px]">Ctrl+C</kbd>, lalu Paste di bawah ini:
+                    </p>
+                    <textarea id="bulkPasteArea" rows="6" 
+                        placeholder="100121&#9;899100210111&#9;Dancow Fortigro 400g&#9;18&#10;100122&#9;899276112233&#9;Indomie Goreng Spesial&#9;84&#10;100123&#9;899886620012&#9;Pepsodent White 190g&#9;25"
+                        class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-300 text-xs font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+                </div>
+            </div>
+
+            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
+                <button onclick="closeModal('modalImport')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-200">
+                    Batal
+                </button>
+                <button onclick="processBulkPaste()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm flex items-center gap-1.5">
+                    <i data-lucide="check" class="w-4 h-4"></i>
+                    <span>Simpan ke Master Katalog</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: TAMBAH / EDIT 1 SKU BARANG + CATAT BARANG DATANG -->
+    <!-- ===================================================================== -->
+    <div id="modalItemForm" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                <h2 id="itemFormTitle" class="font-display text-lg font-extrabold text-slate-900">Tambah SKU Barang Baru</h2>
+                <button onclick="closeModal('modalItemForm')" class="p-2 rounded-xl text-slate-400 hover:text-slate-700">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="handleSaveItemForm(event)" class="p-5 space-y-3.5 max-h-[85vh] overflow-y-auto">
+                <input type="hidden" id="formItemId">
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1">PLU Toko <span class="text-rose-500">*</span></label>
+                        <input type="text" id="formPlu" required placeholder="100234" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Barcode (EAN)</label>
+                        <input type="text" id="formBarcode" placeholder="899100..." class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Nama Barang <span class="text-rose-500">*</span></label>
+                    <input type="text" id="formName" required placeholder="Contoh: Pepsodent White 190g" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold">
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Modis / Rak</label>
+                        <input type="text" id="formModis" list="modisDatalist" placeholder="Modis 01" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold">
+                        <datalist id="modisDatalist"></datalist>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1">PIC (Anak Toko)</label>
+                        <input type="text" id="formPic" list="picDatalist" placeholder="Nama PIC" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold">
+                        <datalist id="picDatalist"></datalist>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-2 bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-600 mb-1 text-center">Stok Komputer</label>
+                        <input type="number" id="formSysQty" placeholder="Kosong" min="0" class="w-full px-2 py-2 rounded-xl bg-white border border-slate-300 text-sm font-extrabold text-center">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-600 mb-1 text-center">Fisik Rak</label>
+                        <input type="number" id="formShelfQty" placeholder="-" min="0" class="w-full px-2 py-2 rounded-xl bg-white border border-slate-300 text-sm font-extrabold text-center">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-600 mb-1 text-center">Fisik Gudang</label>
+                        <input type="number" id="formBackQty" placeholder="-" min="0" class="w-full px-2 py-2 rounded-xl bg-white border border-slate-300 text-sm font-extrabold text-center">
+                    </div>
+                </div>
+                <section class="bg-slate-950/50 p-3 rounded-2xl border border-slate-700 space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <h3 class="text-xs font-extrabold text-white flex items-center gap-1.5">
+                                <i data-lucide="calendar-clock" class="w-4 h-4 text-rose-400"></i>
+                                Expired & Batas Retur
+                            </h3>
+                            <p class="text-[10px] text-slate-400 mt-1">Masukkan semua batch fisik. Sistem otomatis memilih tanggal expired paling muda.</p>
+                        </div>
+                        <button type="button" onclick="addExpiryBatchRow()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-[10px] font-extrabold border border-slate-600">+ Batch</button>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-400 mb-1">Kode retur / price tag</label>
+                        <input type="text" id="formReturnCode" value="" placeholder="Contoh: RT E-1B" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-mono font-extrabold uppercase">
+                        <p class="text-[10px] text-slate-500 mt-1">RT E-1B = retur 1 bulan sebelum tanggal expired. RT E-2B = 2 bulan sebelumnya, dst.</p>
+                    </div>
+                    <div class="grid grid-cols-[1fr_90px_34px] gap-2 text-[9px] font-bold uppercase text-slate-500">
+                        <span>Tanggal expired</span><span>Qty</span><span></span>
+                    </div>
+                    <div id="expiryBatchRows" class="space-y-2"></div>
+                    <div id="expiryPreview" class="text-[10px]"></div>
+                </section>
+                <div class="bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-200 flex items-center justify-between gap-2">
+                    <div>
+                        <span class="block text-[11px] font-extrabold text-emerald-950">Kiriman Masuk Sejak SO Terakhir (Pcs)</span>
+                        <span class="block text-[10px] text-emerald-800">Catat jika ada barang datang dari DC/gudang</span>
+                    </div>
+                    <input type="number" id="formIncomingQty" placeholder="0" min="0" class="w-20 px-2 py-1.5 rounded-lg bg-white border border-emerald-300 text-sm font-extrabold text-center text-emerald-900">
+                </div>
+                <div class="flex items-center gap-2">
+                    <input type="checkbox" id="formFlagPc" class="w-4 h-4 rounded text-indigo-600">
+                    <label for="formFlagPc" class="text-xs font-bold text-indigo-900">Masukkan ke Antrean Cek PLU Komputer</label>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Catatan</label>
+                    <input type="text" id="formNote" placeholder="Keterangan rusak / lokasi promo..." class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                </div>
+                <div class="pt-2 flex items-center justify-between">
+                    <button type="button" id="btnDeleteItem" onclick="deleteEditingItem()" class="hidden px-3 py-2 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold">
+                        Hapus SKU
+                    </button>
+                    <div class="flex gap-2 ml-auto">
+                        <button type="button" onclick="closeModal('modalItemForm')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">Batal</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold">Simpan SKU</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 4: SESI SO BARU, EXPORT, TEAM SYNC BACKUP & RESET -->
+    <!-- ===================================================================== -->
+    <div id="modalExport" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                <div>
+                    <h2 class="font-display text-lg font-extrabold text-slate-900">Manajemen Sesi SO, Export & Sinkronisasi Tim</h2>
+                    <p class="text-xs text-slate-500">Mulai sesi opname hari baru tanpa menghapus Master Katalog barang</p>
+                </div>
+                <button onclick="closeModal('modalExport')" class="p-2 rounded-xl text-slate-400 hover:text-slate-700">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-5">
+                <!-- Session Management -->
+                <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4 space-y-2.5">
+                    <div class="flex items-center gap-2 text-amber-950">
+                        <i data-lucide="calendar-check-2" class="w-4 h-4 text-amber-600"></i>
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider">1. Mulai Sesi SO Hari Baru (Simpan Riwayat Terakhir)</h3>
+                    </div>
+                    <p class="text-[11px] text-amber-900 leading-relaxed">
+                        Gunakan tombol ini saat akan melakukan cek ulang beberapa hari kemudian. <b>Master Barang (PLU, Barcode, Nama, Modis) TIDAK AKAN HILANG</b>. Angka fisik & komputer hari ini otomatis dipindahkan ke label <b>"Riwayat SO Terakhir"</b> agar kamu tahu perubahan stoknya.
+                    </p>
+                    <button onclick="startNewSoSessionConfirm(); closeModal('modalExport');" class="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span>Mulai Sesi SO Baru Sekarang</span>
+                    </button>
+                </div>
+
+                <!-- Team Sync JSON -->
+                <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 space-y-2.5">
+                    <div class="flex items-center gap-2 text-indigo-900">
+                        <i data-lucide="users" class="w-4 h-4 text-indigo-600"></i>
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider">2. Sinkronisasi Antar HP (5 Anak Toko)</h3>
+                    </div>
+                    <p class="text-[11px] text-indigo-800 leading-relaxed">
+                        Download file backup <b>.JSON</b> berisi Master Katalog & hasil hitungan Modis kamu, lalu kirim ke grup WA toko untuk digabungkan ke HP koordinator.
+                    </p>
+                    <button onclick="exportJsonBackup()" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>Download File Gabung Tim (.JSON)</span>
+                    </button>
+                </div>
+
+                <!-- Official Reports -->
+                <div class="space-y-2.5">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">3. Export Laporan Audit Toko</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <button onclick="exportToCSV()" class="flex items-center justify-center gap-2 p-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">
+                            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                            <span>Download CSV (LibreOffice / Excel)</span>
+                        </button>
+                        <button onclick="copyWhatsAppSummary()" class="flex items-center justify-center gap-2 p-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            <span>Salin Laporan Lengkap ke WA</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cleanup Simulation vs Full Wipe -->
+                <div class="pt-3 border-t border-slate-200 space-y-2.5">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-rose-600">4. Pembersihan Data</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <button onclick="clearSimulationDataOnly(); closeModal('modalExport');" class="p-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-900 text-left">
+                            <span class="block text-xs font-extrabold">Hapus Data Simulasi Saja</span>
+                            <span class="block text-[10px] text-rose-800 mt-0.5">Menghapus barang simulasi dan mempertahankan barang asli toko.</span>
+                        </button>
+                        <button id="btnFullReset" onclick="confirmFullWipe()" class="p-3 rounded-xl bg-slate-100 hover:bg-rose-100 border border-slate-300 text-slate-900 text-left">
+                            <span class="block text-xs font-extrabold">Hapus Seluruh Database</span>
+                            <span class="block text-[10px] text-slate-600 mt-0.5">Kosongkan total semua master & sesi SO.</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container & Clipboard Helper -->
+    <div id="toastContainer" class="fixed top-16 right-4 left-4 sm:left-auto sm:w-80 z-50 pointer-events-none flex flex-col gap-2"></div>
+    <textarea id="clipboardFallback" class="fixed -left-[9999px] top-0 opacity-0" aria-hidden="true"></textarea>
+
+    <script>
+        /**
+         * ============================================================================
+         * STOKCEK PRO v3 — MASTER KATALOG + DAILY SO SESSION ENGINE
+         * ============================================================================
+         */
+        const DB_NAME = 'StokCekProV3_DB';
+        const DB_VERSION = 1;
+        const STORE_NAME = 'items';
+        const META_KEY = 'stokcek_v3_meta';
+        const FALLBACK_STORAGE_KEY = 'stokcek_v3_items_fallback';
+        const SAVED_BARCODES_KEY = 'stokcek_v3_saved_barcodes';
+        const PAGE_SIZE = 50;
+
+        let dbInstance = null;
+        let state = {
+            items: [],
+            savedBarcodes: [],
+            activeBarcodeViewer: null,
+            activeTab: 'opname',
+            blindMode: false,
+            discrepancyDrawerOpen: true,
+            statusFilter: 'all',
+            modisFilter: 'ALL',
+            picFilter: 'ALL',
+            search: '',
+            sort: 'default',
+            currentPage: 1,
+            sessionStartedAt: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }),
+            wipeConfirmStep: false
+        };
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            loadMetaSettings();
+            loadSavedBarcodes();
+            await initDB();
+            await loadAllItemsFromDB();
+            renderAll();
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        });
+
+        /**
+         * ============================================================================
+         * INDEXEDDB STORAGE LAYER (WITH SAFE FALLBACK)
+         * ============================================================================
+         */
+        function initDB() {
+            return new Promise((resolve) => {
+                try {
+                    if (!window.indexedDB) {
+                        resolve(null);
+                        return;
+                    }
+                    const req = indexedDB.open(DB_NAME, DB_VERSION);
+                    req.onupgradeneeded = (e) => {
+                        const db = e.target.result;
+                        if (!db.objectStoreNames.contains(STORE_NAME)) {
+                            const store = db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+                            store.createIndex('plu', 'plu', { unique: false });
+                            store.createIndex('barcode', 'barcode', { unique: false });
+                            store.createIndex('modis', 'modis', { unique: false });
+                        }
+                    };
+                    req.onsuccess = (e) => {
+                        dbInstance = e.target.result;
+                        resolve(dbInstance);
+                    };
+                    req.onerror = () => resolve(null);
+                } catch (err) {
+                    resolve(null);
+                }
+            });
+        }
+
+        function syncFallbackStorage() {
+            try {
+                localStorage.setItem(FALLBACK_STORAGE_KEY, JSON.stringify(state.items));
+            } catch (e) {
+                // Ignore quota exceeded if dataset exceeds localStorage
+            }
+        }
+
+        function loadAllItemsFromDB() {
+            return new Promise((resolve) => {
+                if (!dbInstance) {
+                    try {
+                        const raw = localStorage.getItem(FALLBACK_STORAGE_KEY);
+                        state.items = raw ? JSON.parse(raw) : [];
+                    } catch (e) {
+                        state.items = [];
+                    }
+                    resolve(state.items);
+                    return;
+                }
+                try {
+                    const tx = dbInstance.transaction(STORE_NAME, 'readonly');
+                    const store = tx.objectStore(STORE_NAME);
+                    const req = store.getAll();
+                    req.onsuccess = () => {
+                        state.items = req.result || [];
+                        resolve(state.items);
+                    };
+                    req.onerror = () => resolve([]);
+                } catch (e) {
+                    resolve([]);
+                }
+            });
+        }
+
+        function saveItemToDB(item) {
+            syncFallbackStorage();
+            return new Promise((resolve) => {
+                if (!dbInstance) {
+                    resolve();
+                    return;
+                }
+                try {
+                    const tx = dbInstance.transaction(STORE_NAME, 'readwrite');
+                    tx.objectStore(STORE_NAME).put(item);
+                    tx.oncomplete = () => resolve();
+                    tx.onerror = () => resolve();
+                } catch (e) {
+                    resolve();
+                }
+            });
+        }
+
+        function bulkSaveItemsToDB(itemsArray) {
+            syncFallbackStorage();
+            return new Promise((resolve) => {
+                if (!dbInstance || !itemsArray.length) {
+                    resolve();
+                    return;
+                }
+                try {
+                    const tx = dbInstance.transaction(STORE_NAME, 'readwrite');
+                    const store = tx.objectStore(STORE_NAME);
+                    itemsArray.forEach(item => store.put(item));
+                    tx.oncomplete = () => resolve();
+                    tx.onerror = () => resolve();
+                } catch (e) {
+                    resolve();
+                }
+            });
+        }
+
+        function deleteItemFromDB(id) {
+            syncFallbackStorage();
+            return new Promise((resolve) => {
+                if (!dbInstance) {
+                    resolve();
+                    return;
+                }
+                try {
+                    const tx = dbInstance.transaction(STORE_NAME, 'readwrite');
+                    tx.objectStore(STORE_NAME).delete(id);
+                    tx.oncomplete = () => resolve();
+                    tx.onerror = () => resolve();
+                } catch (e) {
+                    resolve();
+                }
+            });
+        }
+
+        function deleteManyFromDB(ids) {
+            syncFallbackStorage();
+            return new Promise((resolve) => {
+                if (!dbInstance || !ids.length) {
+                    resolve();
+                    return;
+                }
+                try {
+                    const tx = dbInstance.transaction(STORE_NAME, 'readwrite');
+                    const store = tx.objectStore(STORE_NAME);
+                    ids.forEach(id => store.delete(id));
+                    tx.oncomplete = () => resolve();
+                    tx.onerror = () => resolve();
+                } catch (e) {
+                    resolve();
+                }
+            });
+        }
+
+        function clearAllDB() {
+            try {
+                localStorage.removeItem(FALLBACK_STORAGE_KEY);
+            } catch (e) {}
+            return new Promise((resolve) => {
+                if (!dbInstance) {
+                    resolve();
+                    return;
+                }
+                try {
+                    const tx = dbInstance.transaction(STORE_NAME, 'readwrite');
+                    tx.objectStore(STORE_NAME).clear();
+                    tx.oncomplete = () => resolve();
+                    tx.onerror = () => resolve();
+                } catch (e) {
+                    resolve();
+                }
+            });
+        }
+
+        function loadMetaSettings() {
+            try {
+                const meta = JSON.parse(localStorage.getItem(META_KEY));
+                if (meta) {
+                    state.blindMode = Boolean(meta.blindMode);
+                    if (meta.discrepancyDrawerOpen !== undefined) state.discrepancyDrawerOpen = Boolean(meta.discrepancyDrawerOpen);
+                    if (meta.sessionStartedAt) state.sessionStartedAt = meta.sessionStartedAt;
+                }
+            } catch (e) {}
+        }
+
+        function saveMetaSettings() {
+            try {
+                localStorage.setItem(META_KEY, JSON.stringify({
+                    blindMode: state.blindMode,
+                    discrepancyDrawerOpen: state.discrepancyDrawerOpen,
+                    sessionStartedAt: state.sessionStartedAt
+                }));
+            } catch (e) {}
+        }
+
+        function loadSavedBarcodes() {
+            try {
+                const raw = localStorage.getItem(SAVED_BARCODES_KEY);
+                state.savedBarcodes = raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                state.savedBarcodes = [];
+            }
+        }
+
+        function persistSavedBarcodes() {
+            try {
+                localStorage.setItem(SAVED_BARCODES_KEY, JSON.stringify(state.savedBarcodes));
+            } catch (e) {}
+        }
+
+        function uid() {
+            return 'sku_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 7);
+        }
+
+        function escapeHtml(str) {
+            return String(str === null || str === undefined ? '' : str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatRelativeDays(timestamp) {
+            if (!timestamp) return 'Belum pernah dicek';
+            const diffMs = Date.now() - timestamp;
+            const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+            if (days <= 0) return 'Hari ini';
+            if (days === 1) return '1 hari lalu';
+            return `${days} hari lalu`;
+        }
+
+        /**
+         * ============================================================================
+         * ITEM METRICS & TRIAGE CALCULATIONS
+         * ============================================================================
+         */
+
+        function parseReturnMonths(code) {
+            const m = String(code || '').toUpperCase().match(/\bE\s*-\s*(\d+)\s*B\b/);
+            return m ? Math.max(0, parseInt(m[1], 10)) : 0;
+        }
+
+        function parseDateOnly(value) {
+            if (!value) return null;
+            const d = new Date(value + 'T00:00:00');
+            return Number.isNaN(d.getTime()) ? null : d;
+        }
+
+        function subtractMonths(date, months) {
+            const d = new Date(date.getTime());
+            const originalDay = d.getDate();
+            d.setDate(1);
+            d.setMonth(d.getMonth() - months);
+            const lastDay = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+            d.setDate(Math.min(originalDay, lastDay));
+            return d;
+        }
+
+        function formatDateId(date) {
+            if (!date) return '-';
+            return date.toLocaleDateString('id-ID', {day:'2-digit', month:'long', year:'numeric'});
+        }
+
+        function monthsUntil(date) {
+            if (!date) return null;
+            const now = new Date();
+            now.setHours(0,0,0,0);
+            const diffDays = Math.ceil((date.getTime() - now.getTime()) / 86400000);
+            return { diffDays, months: Math.floor(diffDays / 30.4375) };
+        }
+
+        function getExpiryReturnInfo(item) {
+            const batches = Array.isArray(item.expiryBatches) ? item.expiryBatches
+                .map(b => ({ expiry: b.expiry, qty: Math.max(0, Number(b.qty) || 0), date: parseDateOnly(b.expiry) }))
+                .filter(b => b.date) : [];
+            if (!batches.length) return { hasData:false, batches:[], youngest:null, returnDate:null, monthsLeft:null, returnMonths:0, urgency:'none' };
+
+            batches.sort((a,b) => a.date - b.date);
+            const youngest = batches[0];
+            const returnMonths = parseReturnMonths(item.returnCode);
+            const returnDate = subtractMonths(youngest.date, returnMonths);
+            const until = monthsUntil(returnDate);
+            let urgency = 'ok';
+            if (until && until.diffDays <= 60) urgency = 'danger';
+            else if (until && until.diffDays <= 120) urgency = 'warn';
+
+            return { hasData:true, batches, youngest, returnDate, monthsLeft:until ? until.months : null, diffDays:until ? until.diffDays : null, returnMonths, urgency };
+        }
+
+        function expiryUrgencyLabel(info) {
+            if (!info.hasData) return '';
+            if (info.diffDays <= 0) return 'HARUS RETUR SEKARANG';
+            if (info.monthsLeft <= 0) return `RETUR BULAN INI • ${info.diffDays} hari`;
+            return `RETUR ${info.monthsLeft} bulan lagi`;
+        }
+
+        function renderExpiryPreview() {
+            const rows = readExpiryBatchRows();
+            const code = document.getElementById('formReturnCode').value.trim().toUpperCase();
+            const temp = {expiryBatches: rows, returnCode: code};
+            const info = getExpiryReturnInfo(temp);
+            const el = document.getElementById('expiryPreview');
+            if (!el) return;
+            if (!info.hasData) {
+                el.innerHTML = '<span class="text-slate-500">Belum ada tanggal expired.</span>';
+                return;
+            }
+            const cls = info.urgency === 'danger' ? 'expiry-danger' : info.urgency === 'warn' ? 'expiry-warn' : 'expiry-ok';
+            el.innerHTML = `<div class="rounded-xl p-2 bg-slate-900 border border-slate-700">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="expiry-badge ${cls}">${info.urgency === 'danger' ? '🔴' : info.urgency === 'warn' ? '🟡' : '🟢'} ${expiryUrgencyLabel(info)}</span>
+                    <span class="text-slate-300">Expired termuda: <b class="text-white">${formatDateId(info.youngest.date)}</b> (${info.youngest.qty} pcs)</span>
+                </div>
+                ${info.returnMonths ? `<div class="mt-1 text-slate-400">Kode <b class="text-white">${escapeHtml(code)}</b> → batas retur <b class="text-emerald-300">${formatDateId(info.returnDate)}</b></div>` : '<div class="mt-1 text-amber-300">Kode retur belum diisi / format tidak dikenali.</div>'}
+            </div>`;
+        }
+
+        function renderExpiryBatchRows(batches) {
+            const el = document.getElementById('expiryBatchRows');
+            if (!el) return;
+            const safe = Array.isArray(batches) && batches.length ? batches : [{expiry:'',qty:''}];
+            el.innerHTML = safe.map((b,i) => `<div class="expiry-row">
+                <input type="date" class="expiry-date px-2.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold" value="${escapeHtml(b.expiry || '')}" onchange="renderExpiryPreview()">
+                <input type="number" min="0" class="expiry-qty px-2 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-extrabold text-center" value="${b.qty ?? ''}" placeholder="0" onchange="renderExpiryPreview()">
+                <button type="button" onclick="removeExpiryBatchRow(${i})" class="h-8 rounded-lg bg-rose-950 text-rose-300 border border-rose-800 text-xs font-bold">×</button>
+            </div>`).join('');
+            renderExpiryPreview();
+        }
+
+        function readExpiryBatchRows() {
+            return [...document.querySelectorAll('#expiryBatchRows .expiry-row')].map(row => ({
+                expiry: row.querySelector('.expiry-date')?.value || '',
+                qty: Math.max(0, parseInt(row.querySelector('.expiry-qty')?.value || '0', 10) || 0)
+            })).filter(b => b.expiry);
+        }
+
+        function addExpiryBatchRow() {
+            const current = readExpiryBatchRows();
+            current.push({expiry:'',qty:''});
+            renderExpiryBatchRows(current);
+        }
+
+        function removeExpiryBatchRow(index) {
+            const current = readExpiryBatchRows();
+            current.splice(index,1);
+            renderExpiryBatchRows(current);
+        }
+
+        function getItemMetrics(item) {
+            const hasShelf = item.shelfQty !== null && item.shelfQty !== undefined && item.shelfQty !== '';
+            const hasBack = item.backQty !== null && item.backQty !== undefined && item.backQty !== '';
+            const isCounted = hasShelf || hasBack;
+
+            const shelf = hasShelf ? Number(item.shelfQty) : 0;
+            const back = hasBack ? Number(item.backQty) : 0;
+            const totalPhysical = shelf + back;
+
+            const hasSysQty = item.sysQty !== null && item.sysQty !== undefined && item.sysQty !== '';
+            const sysQty = hasSysQty ? Number(item.sysQty) : null;
+
+            const diff = (isCounted && hasSysQty) ? (totalPhysical - sysQty) : 0;
+
+            let status = 'uncounted';
+            if (isCounted) {
+                if (!hasSysQty) status = 'pending_pc';
+                else if (diff === 0) status = 'match';
+                else if (diff < 0) status = 'minus';
+                else status = 'plus';
+            }
+
+            const expiryInfo = getExpiryReturnInfo(item);
+            return { isCounted, shelf, back, totalPhysical, hasSysQty, sysQty, diff, status, expiryInfo };
+        }
+
+        /**
+         * ============================================================================
+         * NAVIGATION, BLIND MODE & EXECUTIVE DRAWER
+         * ============================================================================
+         */
+        function switchMainTab(tabName) {
+            state.activeTab = tabName;
+            document.getElementById('viewOpname').classList.toggle('hidden', tabName !== 'opname');
+            document.getElementById('viewPcQueue').classList.toggle('hidden', tabName !== 'pc_queue');
+            document.getElementById('viewTeamPic').classList.toggle('hidden', tabName !== 'team_pic');
+
+            const tabs = {
+                opname: document.getElementById('tabOpname'),
+                pc_queue: document.getElementById('tabPcQueue'),
+                team_pic: document.getElementById('tabTeamPic')
+            };
+
+            Object.entries(tabs).forEach(([key, el]) => {
+                if (key === tabName) {
+                    el.className = 'main-tab flex items-center gap-2 px-3.5 py-2.5 text-xs font-bold border-b-2 border-brand-500 text-white whitespace-nowrap transition-all';
+                } else {
+                    el.className = 'main-tab flex items-center gap-2 px-3.5 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition-all';
+                }
+            });
+
+            if (tabName === 'pc_queue') renderPcQueueView();
+            if (tabName === 'team_pic') renderTeamPicView();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function toggleBlindMode() {
+            state.blindMode = !state.blindMode;
+            saveMetaSettings();
+            renderAll();
+            showToast(
+                state.blindMode ? 'Mode Hitung Buta AKTIF: Stok komputer disembunyikan.' : 'Stok komputer ditampilkan kembali.',
+                state.blindMode ? 'warning' : 'info'
+            );
+        }
+
+        function toggleDiscrepancyDrawer() {
+            state.discrepancyDrawerOpen = !state.discrepancyDrawerOpen;
+            saveMetaSettings();
+            renderExecutiveDiscrepancyPanel();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        /**
+         * ============================================================================
+         * SESSION MANAGEMENT (MASTER KATALOG STATIS VS SESI SO HARIAN)
+         * ============================================================================
+         */
+        async function startNewSoSessionConfirm() {
+            if (state.items.length === 0) {
+                showToast('Master katalog barang masih kosong.', 'error');
+                return;
+            }
+
+            let archivedCount = 0;
+            const now = Date.now();
+            const dateLabel = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short' });
+
+            state.items.forEach(item => {
+                const m = getItemMetrics(item);
+                if (m.isCounted || m.hasSysQty) {
+                    item.lastSoPhysical = m.isCounted ? m.totalPhysical : null;
+                    item.lastSoSys = m.hasSysQty ? m.sysQty : null;
+                    item.lastSoDate = dateLabel;
+                    item.lastCheckedAt = now;
+                    archivedCount++;
+                }
+                item.shelfQty = null;
+                item.backQty = null;
+                item.sysQty = null;
+                item.incomingQty = 0;
+                item.flagPc = false;
+                item.updatedAt = now;
+            });
+
+            state.sessionStartedAt = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+            saveMetaSettings();
+            await bulkSaveItemsToDB(state.items);
+            renderAll();
+            showToast(`Sesi SO Baru dimulai! ${archivedCount} riwayat SO disimpan & Master Katalog tetap utuh.`, 'success');
+        }
+
+        function addQuickIncoming(itemId, delta = 1) {
+            const item = state.items.find(i => i.id === itemId);
+            if (!item) return;
+            item.incomingQty = Math.max(0, (Number(item.incomingQty) || 0) + delta);
+            saveItemToDB(item);
+            renderAll();
+            showToast(`Kiriman masuk +${delta} pcs dicatat untuk ${item.name}.`, 'info');
+        }
+
+        /**
+         * ============================================================================
+         * PHYSICAL COUNTING & PC QUEUE TRIAGE ACTIONS
+         * ============================================================================
+         */
+        function adjustQty(itemId, location, delta) {
+            const item = state.items.find(i => i.id === itemId);
+            if (!item) return;
+
+            const field = location === 'shelf' ? 'shelfQty' : 'backQty';
+            const current = item[field] !== null && item[field] !== undefined ? Number(item[field]) : 0;
+            item[field] = Math.max(0, current + delta);
+            item.lastCheckedAt = Date.now();
+
+            saveItemToDB(item);
+            renderAll();
+        }
+
+        function setDirectQty(itemId, location, rawValue) {
+            const item = state.items.find(i => i.id === itemId);
+            if (!item) return;
+
+            const field = location === 'shelf' ? 'shelfQty' : 'backQty';
+            if (rawValue === '' || rawValue === null) {
+                item[field] = null;
+            } else {
+                const parsed = parseInt(rawValue, 10);
+                item[field] = isNaN(parsed) ? 0 : Math.max(0, parsed);
+                item.lastCheckedAt = Date.now();
+            }
+
+            saveItemToDB(item);
+            renderAll();
+        }
+
+        function toggleFlagPc(itemId) {
+            const item = state.items.find(i => i.id === itemId);
+            if (!item) return;
+            item.flagPc = !item.flagPc;
+            saveItemToDB(item);
+            renderAll();
+            showToast(
+                item.flagPc ? `PLU ${item.plu} masuk Antrean Cek PC.` : `PLU ${item.plu} dihapus dari Antrean PC.`,
+                item.flagPc ? 'info' : 'warning'
+            );
+        }
+
+        async function autoFlagSuspiciousItems() {
+            let flaggedCount = 0;
+            const updatedItems = [];
+
+            state.items.forEach(item => {
+                const m = getItemMetrics(item);
+                const droppedFromHistory = (item.lastSoPhysical !== null && item.lastSoPhysical !== undefined && m.isCounted && m.totalPhysical < item.lastSoPhysical);
+                if (!item.flagPc && ((m.isCounted && m.totalPhysical <= 3) || m.status === 'minus' || m.status === 'plus' || m.status === 'pending_pc' || droppedFromHistory)) {
+                    item.flagPc = true;
+                    flaggedCount++;
+                    updatedItems.push(item);
+                }
+            });
+
+            if (flaggedCount > 0) {
+                await bulkSaveItemsToDB(updatedItems);
+                renderAll();
+                renderPcQueueView();
+                showToast(`${flaggedCount} barang kritis/berubah dimasukkan ke Antrean Cek PC!`, 'success');
+            } else {
+                showToast('Tidak ada item kritis baru yang perlu ditandai.', 'info');
+            }
+        }
+
+        function updateSysQtyFromQueue(itemId, rawVal) {
+            const item = state.items.find(i => i.id === itemId);
+            if (!item) return;
+            if (rawVal === '') {
+                item.sysQty = null;
+            } else {
+                const parsed = parseInt(rawVal, 10);
+                item.sysQty = isNaN(parsed) ? 0 : Math.max(0, parsed);
+                item.pcCheckedAt = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+                item.lastCheckedAt = Date.now();
+            }
+            saveItemToDB(item);
+            renderAll();
+            renderPcQueueView();
+        }
+
+        function completeQueueItem(itemId) {
+            const item = state.items.find(i => i.id === itemId);
+            if (!item) return;
+            item.flagPc = false;
+            saveItemToDB(item);
+            renderAll();
+            renderPcQueueView();
+            showToast(`PLU ${item.plu} selesai dicek di komputer!`, 'success');
+        }
+
+        /**
+         * ============================================================================
+         * FILTERS & PAGINATION
+         * ============================================================================
+         */
+        function handleSearch(val) {
+            state.search = val.trim().toLowerCase();
+            state.currentPage = 1;
+            document.getElementById('clearSearchBtn').classList.toggle('hidden', state.search === '');
+            renderOpnameList();
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            handleSearch('');
+        }
+
+        function handleModisFilter(val) {
+            state.modisFilter = val;
+            state.currentPage = 1;
+            renderOpnameList();
+        }
+
+        function handlePicFilter(val) {
+            state.picFilter = val;
+            state.currentPage = 1;
+            renderOpnameList();
+        }
+
+        function setStatusFilter(status) {
+            state.statusFilter = status;
+            state.currentPage = 1;
+            renderAll();
+        }
+
+        function handleSort(val) {
+            state.sort = val;
+            state.currentPage = 1;
+            renderOpnameList();
+        }
+
+        function changePage(delta) {
+            state.currentPage = Math.max(1, state.currentPage + delta);
+            renderOpnameList();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * ============================================================================
+         * IMPORT ENGINE (LIBREOFFICE `soffice` PASTE, CSV, JSON MERGE, SIMULATION)
+         * ============================================================================
+         */
+        function parseRawRows(rawText, defaultModis, defaultPic) {
+            const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            const parsed = [];
+
+            lines.forEach((line, idx) => {
+                let cols = line.includes('\t') ? line.split('\t') : line.split(/[;|,]/);
+                cols = cols.map(c => c.trim().replace(/^"|"$/g, ''));
+
+                if (idx === 0 && /plu|kode|barcode|nama|item|deskripsi|stok|stock/i.test(cols.join(' '))) {
+                    return;
+                }
+
+                let plu = '', barcode = '', name = '', sysQty = null, modis = defaultModis, pic = defaultPic;
+
+                if (cols.length >= 4) {
+                    plu = cols[0];
+                    barcode = cols[1] || cols[0];
+                    name = cols[2];
+                    const num = parseInt(cols[3], 10);
+                    sysQty = isNaN(num) ? null : Math.max(0, num);
+                    if (cols[4]) modis = cols[4];
+                    if (cols[5]) pic = cols[5];
+                } else if (cols.length === 3) {
+                    plu = cols[0];
+                    barcode = cols[0];
+                    name = cols[1];
+                    const num = parseInt(cols[2], 10);
+                    sysQty = isNaN(num) ? null : Math.max(0, num);
+                } else if (cols.length === 2) {
+                    if (/^\d+$/.test(cols[0])) {
+                        plu = cols[0];
+                        barcode = cols[0];
+                        name = cols[1];
+                    } else {
+                        plu = 'SKU-' + (1000 + idx);
+                        barcode = plu;
+                        name = cols[0];
+                        const num = parseInt(cols[1], 10);
+                        sysQty = isNaN(num) ? null : Math.max(0, num);
+                    }
+                } else if (cols.length === 1) {
+                    plu = 'SKU-' + (1000 + idx);
+                    barcode = plu;
+                    name = cols[0];
+                }
+
+                if (name) {
+                    parsed.push({
+                        plu: plu || uid(),
+                        barcode: barcode || plu,
+                        name,
+                        sysQty,
+                        modis: modis || 'Modis Umum',
+                        pic: pic || 'Tim Toko'
+                    });
+                }
+            });
+
+            return parsed;
+        }
+
+        async function processBulkPaste() {
+            const rawText = document.getElementById('bulkPasteArea').value;
+            if (!rawText.trim()) {
+                showToast('Kolom paste masih kosong.', 'error');
+                return;
+            }
+
+            const defaultModis = document.getElementById('importDefaultModis').value.trim() || 'Modis Umum';
+            const defaultPic = document.getElementById('importDefaultPic').value.trim() || 'Tim Toko';
+            const rows = parseRawRows(rawText, defaultModis, defaultPic);
+
+            if (rows.length === 0) {
+                showToast('Format data tidak terbaca.', 'error');
+                return;
+            }
+
+            const byPlu = new Map(state.items.map(i => [i.plu, i]));
+            const toSave = [];
+            let added = 0, updated = 0;
+
+            rows.forEach(row => {
+                const existing = byPlu.get(row.plu);
+                if (existing) {
+                    existing.name = row.name;
+                    existing.barcode = row.barcode || existing.barcode;
+                    if (row.sysQty !== null) existing.sysQty = row.sysQty;
+                    if (defaultModis !== 'Modis Umum') existing.modis = row.modis;
+                    if (defaultPic !== 'Tim Toko') existing.pic = row.pic;
+                    existing.isSimulation = false;
+                    existing.updatedAt = Date.now();
+                    toSave.push(existing);
+                    updated++;
+                } else {
+                    const newItem = {
+                        id: uid(),
+                        plu: row.plu,
+                        barcode: row.barcode,
+                        name: row.name,
+                        modis: row.modis,
+                        pic: row.pic,
+                        sysQty: row.sysQty,
+                        shelfQty: null,
+                        backQty: null,
+                        incomingQty: 0,
+                        returnCode: '',
+                        expiryBatches: [],
+                        lastSoPhysical: null,
+                        lastSoSys: null,
+                        lastSoDate: null,
+                        lastCheckedAt: row.sysQty !== null ? Date.now() : null,
+                        flagPc: false,
+                        isSimulation: false,
+                        note: '',
+                        updatedAt: Date.now()
+                    };
+                    state.items.push(newItem);
+                    byPlu.set(newItem.plu, newItem);
+                    toSave.push(newItem);
+                    added++;
+                }
+            });
+
+            await bulkSaveItemsToDB(toSave);
+            document.getElementById('bulkPasteArea').value = '';
+            closeModal('modalImport');
+            renderAll();
+            showToast(`Selesai! +${added} SKU baru masuk Master Katalog, ${updated} diperbarui.`, 'success');
+        }
+
+        function handleSpreadsheetFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.getElementById('bulkPasteArea').value = e.target.result;
+                showToast(`File "${file.name}" siap. Cek label Modis/PIC lalu klik Simpan.`, 'info');
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function handleJsonMergeUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                try {
+                    const payload = JSON.parse(e.target.result);
+                    const incomingItems = Array.isArray(payload) ? payload : (payload.items || []);
+                    if (!incomingItems.length) {
+                        showToast('File JSON tidak berisi data barang.', 'error');
+                        return;
+                    }
+
+                    const byPlu = new Map(state.items.map(i => [i.plu, i]));
+                    const toSave = [];
+                    let merged = 0, added = 0;
+
+                    incomingItems.forEach(inc => {
+                        if (!inc.plu || !inc.name) return;
+                        const existing = byPlu.get(inc.plu);
+                        if (existing) {
+                            if ((inc.updatedAt || 0) >= (existing.updatedAt || 0)) {
+                                Object.assign(existing, inc, { id: existing.id });
+                                toSave.push(existing);
+                                merged++;
+                            }
+                        } else {
+                            const clean = { ...inc, id: inc.id || uid() };
+                            state.items.push(clean);
+                            byPlu.set(clean.plu, clean);
+                            toSave.push(clean);
+                            added++;
+                        }
+                    });
+
+                    await bulkSaveItemsToDB(toSave);
+                    closeModal('modalImport');
+                    renderAll();
+                    showToast(`Gabung Tim Sukses! +${added} SKU baru & ${merged} SKU diperbarui.`, 'success');
+                } catch (err) {
+                    showToast('Gagal membaca file JSON tim.', 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        /**
+         * Generate Realistic Retail SKUs across 5 Modis & 5 PICs (Tagged with isSimulation: true)
+         */
+        async function generate500DemoItems() {
+            const existingSimIds = state.items.filter(i => i.isSimulation).map(i => i.id);
+            if (existingSimIds.length > 0) {
+                state.items = state.items.filter(i => !i.isSimulation);
+                await deleteManyFromDB(existingSimIds);
+            }
+
+            const teamConfig = [
+                { modis: 'Modis 01 - Rokok & Susu', pic: 'Andi (PIC 1)', prefixes: ['Sampoerna Mild', 'Surya Pro', 'Djarum Super', 'Susu Dancow 400g', 'SGM Eksplor 400g', 'Ultra Milk 250ml', 'Bear Brand 189ml'] },
+                { modis: 'Modis 02 - Mie & Sembako', pic: 'Budi (PIC 2)', prefixes: ['Indomie Goreng', 'Indomie Soto', 'Mie Sedaap Goreng', 'Bimoli Pouch 2L', 'Gulaku 1kg', 'Beras Ramos 5kg', 'Kecap Bango 520ml'] },
+                { modis: 'Modis 03 - Minuman & Snack', pic: 'Citra (PIC 3)', prefixes: ['Aqua 600ml', 'Le Minerale 600ml', 'Teh Pucuk 350ml', 'Chitato Sapi Panggang', 'Lays Rumput Laut', 'Oreo Original', 'SilverQueen 62g'] },
+                { modis: 'Modis 04 - Sabun & Odol', pic: 'Dimas (PIC 4)', prefixes: ['Pepsodent White 190g', 'Ciptadent Maxi 190g', 'Lifebuoy Bodywash', 'Pantene Anti Dandruff', 'Biore Facial Foam', 'Garnier Micellar', 'Rexona Men Roll On'] },
+                { modis: 'Modis 05 - Obat & Rumah Tangga', pic: 'Eka (PIC 5)', prefixes: ['Tolak Angin Cair', 'Panadol Extra', 'Baygon Aerosol 600ml', 'Rinso Anti Noda 770g', 'Sunlight Jeruk Nipis', 'Tissue Paseo 250s', 'Baterai ABC AA'] }
+            ];
+
+            const generated = [];
+            const fourDaysAgo = Date.now() - (4 * 24 * 60 * 60 * 1000);
+
+            for (let i = 1; i <= 250; i++) {
+                const group = teamConfig[(i - 1) % teamConfig.length];
+                const baseName = group.prefixes[i % group.prefixes.length];
+                const variant = `Varian #${Math.ceil(i / 5)}`;
+                const plu = String(900000 + i);
+                const barcode = `899${String(900000000 + i * 17).slice(0, 9)}`;
+                const sysQty = (i % 20) + 4;
+
+                let shelfQty = null, backQty = null, flagPc = false, note = '', lastSoPhysical = null, lastSoDate = null, lastCheckedAt = null;
+                if (i % 10 < 4) {
+                    lastCheckedAt = Date.now();
+                    if (i % 14 === 0) {
+                        shelfQty = Math.max(0, sysQty - 3);
+                        backQty = 0;
+                        flagPc = true;
+                        note = 'Selisih -3 pcs, cek rekaman/kasir';
+                    } else if (i % 19 === 0) {
+                        shelfQty = sysQty + 2;
+                        backQty = 0;
+                        note = 'Lebih +2 pcs dari pengiriman';
+                    } else {
+                        shelfQty = Math.floor(sysQty * 0.7);
+                        backQty = sysQty - shelfQty;
+                    }
+                } else if (i % 15 === 0) {
+                    shelfQty = 1;
+                    backQty = 0;
+                    flagPc = true;
+                    lastSoPhysical = 5;
+                    lastSoDate = '4 hari lalu';
+                    lastCheckedAt = fourDaysAgo;
+                    note = 'Dulu SO 5, sekarang tinggal 1 di rak';
+                }
+
+                generated.push({
+                    id: 'sim_' + uid() + '_' + i,
+                    plu,
+                    barcode,
+                    name: `[SIM] ${baseName} ${variant}`,
+                    modis: group.modis,
+                    pic: group.pic,
+                    sysQty,
+                    shelfQty,
+                    backQty,
+                    incomingQty: 0,
+                    lastSoPhysical,
+                    lastSoSys: lastSoPhysical,
+                    lastSoDate,
+                    lastCheckedAt,
+                    flagPc,
+                    isSimulation: true,
+                    note,
+                    updatedAt: Date.now()
+                });
+            }
+
+            state.items = [...generated, ...state.items];
+            state.currentPage = 1;
+            await bulkSaveItemsToDB(generated);
+            renderAll();
+            showToast('250 SKU Simulasi dimuat! Data aslimu tetap aman & bisa dihapus kapan saja.', 'success');
+        }
+
+        async function clearSimulationDataOnly() {
+            const simItems = state.items.filter(i => i.isSimulation);
+            if (simItems.length === 0) {
+                showToast('Tidak ada data simulasi yang tersimpan.', 'info');
+                return;
+            }
+            const simIds = simItems.map(i => i.id);
+            state.items = state.items.filter(i => !i.isSimulation);
+            await deleteManyFromDB(simIds);
+            renderAll();
+            showToast(`${simIds.length} data simulasi berhasil dihapus! Data asli toko tetap aman.`, 'success');
+        }
+
+        /**
+         * ============================================================================
+         * UNIVERSAL MOBILE BARCODE SCANNER (Html5-QRCode Live + Native Camera Photo)
+         * ============================================================================
+         */
+        let html5QrInstance = null;
+
+        async function openScannerModal() {
+            openModal('modalScanner');
+            const input = document.getElementById('manualBarcodeInput');
+            input.value = '';
+            const statusText = document.getElementById('scannerStatusText');
+            statusText.textContent = 'Menyiapkan kamera scanner...';
+
+            await stopHtml5QrSafely();
+
+            if (typeof Html5Qrcode === 'undefined') {
+                statusText.textContent = 'Library scanner offline. Gunakan tombol "Jepret Foto Barcode" atau ketik manual.';
+                return;
+            }
+
+            try {
+                html5QrInstance = new Html5Qrcode('html5QrReader');
+                const config = {
+                    fps: 12,
+                    qrbox: { width: 250, height: 130 },
+                    aspectRatio: 1.5
+                };
+
+                await html5QrInstance.start(
+                    { facingMode: 'environment' },
+                    config,
+                    (decodedText) => {
+                        const cleanCode = decodedText.trim();
+                        if (cleanCode) {
+                            closeScannerModal();
+                            processScannedCode(cleanCode);
+                        }
+                    },
+                    () => {}
+                );
+                statusText.textContent = 'Kamera Aktif — Arahkan garis barcode ke dalam kotak';
+            } catch (err) {
+                statusText.textContent = 'Live kamera diblokir browser/HP. Silakan klik tombol biru "Jepret Foto Barcode" di bawah!';
+            }
+        }
+
+        async function stopHtml5QrSafely() {
+            if (html5QrInstance) {
+                try {
+                    if (html5QrInstance.isScanning) {
+                        await html5QrInstance.stop();
+                    }
+                    html5QrInstance.clear();
+                } catch (e) {}
+                html5QrInstance = null;
+            }
+        }
+
+        async function closeScannerModal() {
+            await stopHtml5QrSafely();
+            closeModal('modalScanner');
+        }
+
+        async function handleBarcodePhotoFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const statusText = document.getElementById('scannerStatusText');
+            statusText.textContent = 'Membaca barcode dari foto...';
+
+            try {
+                await stopHtml5QrSafely();
+                const fileScanner = new Html5Qrcode('html5QrFileDecoder');
+                const decodedText = await fileScanner.scanFile(file, true);
+                fileScanner.clear();
+
+                if (decodedText) {
+                    closeScannerModal();
+                    processScannedCode(decodedText.trim());
+                }
+            } catch (err) {
+                statusText.textContent = 'Barcode kurang jelas di foto. Coba foto lebih dekat & terang, atau ketik angkanya di bawah.';
+                showToast('Barcode tidak terbaca dari foto. Coba lebih dekat & fokus.', 'warning');
+            }
+            event.target.value = '';
+        }
+
+        function handleManualBarcodeSubmit(e) {
+            e.preventDefault();
+            const code = document.getElementById('manualBarcodeInput').value.trim();
+            if (!code) return;
+            closeScannerModal();
+            processScannedCode(code);
+        }
+
+        function processScannedCode(code) {
+            const cleanCode = String(code || '').trim();
+            if (!cleanCode) return;
+
+            const found = state.items.find(i => i.barcode === cleanCode || i.plu === cleanCode);
+            const autoOpenImg = document.getElementById('chkAutoOpenBarcodeImg')?.checked !== false;
+
+            // Automatically save scanned barcode into the Saved Barcode Image Vault
+            const savedRecord = upsertSavedBarcode({
+                barcode: found ? (found.barcode || cleanCode) : cleanCode,
+                plu: found ? found.plu : cleanCode,
+                name: found ? found.name : `Hasil Scan (${cleanCode})`,
+                modis: found ? found.modis : 'Hasil Scan Baru',
+                isRegistered: Boolean(found)
+            });
+
+            if (found) {
+                switchMainTab('opname');
+                state.statusFilter = 'all';
+                state.modisFilter = 'ALL';
+                state.picFilter = 'ALL';
+                state.search = cleanCode.toLowerCase();
+                document.getElementById('searchInput').value = cleanCode;
+                document.getElementById('clearSearchBtn').classList.remove('hidden');
+                renderAll();
+                showToast(`Ketemu & Gambar Barcode Disimpan: ${found.name}`, 'success');
+            } else {
+                renderAll();
+                showToast(`Barcode ${cleanCode} disimpan ke Brankas Gambar Barcode!`, 'success');
+            }
+
+            if (autoOpenImg) {
+                openBarcodeDisplayModal(savedRecord);
+            } else if (!found) {
+                openAddManualModal(cleanCode);
+            }
+        }
+
+        /**
+         * ============================================================================
+         * BARCODE IMAGE GENERATOR & SAVED BARCODE VAULT (LASER-SCANNER READY)
+         * ============================================================================
+         */
+        function upsertSavedBarcode({ barcode, plu, name, modis, isRegistered }) {
+            const primaryCode = String(barcode || plu || '').trim();
+            const existingIdx = state.savedBarcodes.findIndex(b => b.barcode === primaryCode || (plu && b.plu === plu));
+            const entry = {
+                id: existingIdx >= 0 ? state.savedBarcodes[existingIdx].id : ('bc_' + uid()),
+                barcode: primaryCode,
+                plu: String(plu || primaryCode).trim(),
+                name: name || `Barcode ${primaryCode}`,
+                modis: modis || 'Modis Umum',
+                isRegistered: Boolean(isRegistered),
+                savedAt: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+            };
+
+            if (existingIdx >= 0) {
+                state.savedBarcodes.splice(existingIdx, 1);
+            }
+            state.savedBarcodes.unshift(entry);
+            if (state.savedBarcodes.length > 300) {
+                state.savedBarcodes = state.savedBarcodes.slice(0, 300);
+            }
+            persistSavedBarcodes();
+            return entry;
+        }
+
+        function openBarcodeForItemId(itemId) {
+            const item = state.items.find(i => i.id === itemId);
+            if (!item) return;
+            const entry = upsertSavedBarcode({
+                barcode: item.barcode || item.plu,
+                plu: item.plu,
+                name: item.name,
+                modis: item.modis,
+                isRegistered: true
+            });
+            renderAll();
+            openBarcodeDisplayModal(entry);
+        }
+
+        function openBarcodeDisplayModal(record) {
+            state.activeBarcodeViewer = {
+                ...record,
+                activeMode: record.barcode ? 'barcode' : 'plu'
+            };
+
+            const switcher = document.getElementById('barcodeCodeSwitcher');
+            if (record.barcode && record.plu && record.barcode !== record.plu) {
+                switcher.classList.remove('hidden');
+                switcher.classList.add('grid');
+            } else {
+                switcher.classList.add('hidden');
+                switcher.classList.remove('grid');
+            }
+
+            const regBtn = document.getElementById('btnRegisterMissingSkuFromViewer');
+            const vaultBtn = document.getElementById('btnOpenVaultFromViewer');
+            if (!record.isRegistered) {
+                regBtn.classList.remove('hidden');
+                vaultBtn.classList.add('hidden');
+            } else {
+                regBtn.classList.add('hidden');
+                vaultBtn.classList.remove('hidden');
+            }
+
+            document.getElementById('viewerModisBadge').textContent = record.modis || 'Modis';
+            document.getElementById('viewerItemName').textContent = record.name || record.barcode;
+            document.getElementById('viewerVaultTotal').textContent = state.savedBarcodes.length;
+
+            openModal('modalBarcodeViewer');
+            refreshActiveBarcodeCanvas();
+        }
+
+        function switchActiveBarcodeMode(mode) {
+            if (!state.activeBarcodeViewer) return;
+            state.activeBarcodeViewer.activeMode = mode;
+
+            const btnEan = document.getElementById('btnSwitchToEan');
+            const btnPlu = document.getElementById('btnSwitchToPlu');
+            if (mode === 'barcode') {
+                btnEan.className = 'py-1.5 px-3 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-2xs';
+                btnPlu.className = 'py-1.5 px-3 rounded-lg text-xs font-extrabold text-slate-600';
+            } else {
+                btnPlu.className = 'py-1.5 px-3 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-2xs';
+                btnEan.className = 'py-1.5 px-3 rounded-lg text-xs font-extrabold text-slate-600';
+            }
+            refreshActiveBarcodeCanvas();
+        }
+
+        function refreshActiveBarcodeCanvas() {
+            const v = state.activeBarcodeViewer;
+            if (!v) return;
+            const codeToRender = (v.activeMode === 'plu' && v.plu) ? v.plu : (v.barcode || v.plu);
+            document.getElementById('viewerCodeCaption').textContent = `${v.activeMode === 'plu' ? 'PLU' : 'BARCODE'}: ${codeToRender}`;
+            const canvas = document.getElementById('activeBarcodeCanvas');
+            renderBarcodeToCanvas(canvas, codeToRender, { height: 95, width: 2.3, fontSize: 16 });
+        }
+
+        function registerMissingBarcodeToMaster() {
+            const v = state.activeBarcodeViewer;
+            if (!v) return;
+            closeModal('modalBarcodeViewer');
+            openAddManualModal(v.barcode || v.plu);
+        }
+
+        /**
+         * Renders high-contrast Code128 / EAN13 barcode onto HTML5 Canvas
+         * Uses JsBarcode if loaded, with built-in pure-JS Code128B fallback for offline reliability
+         */
+        function renderBarcodeToCanvas(canvas, codeText, opts = {}) {
+            if (!canvas) return;
+            const clean = String(codeText || '000000').trim() || '000000';
+            const barHeight = opts.height || 85;
+            const barWidth = opts.width || 2.2;
+            const fontSize = opts.fontSize || 15;
+
+            if (typeof JsBarcode !== 'undefined') {
+                try {
+                    const isEan13 = /^\d{13}$/.test(clean);
+                    JsBarcode(canvas, clean, {
+                        format: isEan13 ? 'EAN13' : 'CODE128',
+                        lineColor: '#000000',
+                        background: '#ffffff',
+                        width: barWidth,
+                        height: barHeight,
+                        displayValue: true,
+                        font: 'monospace',
+                        fontOptions: 'bold',
+                        fontSize: fontSize,
+                        margin: 14
+                    });
+                    return;
+                } catch (e) {
+                    try {
+                        JsBarcode(canvas, clean, {
+                            format: 'CODE128',
+                            lineColor: '#000000',
+                            background: '#ffffff',
+                            width: barWidth,
+                            height: barHeight,
+                            displayValue: true,
+                            font: 'monospace',
+                            fontOptions: 'bold',
+                            fontSize: fontSize,
+                            margin: 14
+                        });
+                        return;
+                    } catch (err2) {}
+                }
+            }
+
+            // Pure-JS Fallback Code 128B Renderer (works 100% offline)
+            const CODE128_PATTERNS = [
+                '212222','222122','222221','121223','121322','131222','122213','122312','132212','221213',
+                '221312','231212','112232','122132','122231','113222','123122','123221','223211','221132',
+                '221231','213212','223112','312131','311222','321122','321221','312212','322112','322211',
+                '212123','212321','232121','111323','131123','131321','112313','132113','132311','211313',
+                '231113','231311','112133','112331','132131','113123','113321','133121','313121','211331',
+                '231131','213113','213311','213131','311123','311321','331121','312113','312311','332111',
+                '314111','221411','431111','111224','111422','121124','121421','141122','141221','112214',
+                '112412','122114','122411','142112','142211','241211','221114','413111','241112','134111',
+                '111242','121142','121241','114212','124112','124211','411212','421112','421211','212141',
+                '214121','412121','111143','111341','131141','114113','114311','411113','411311','113141',
+                '114131','311141','411131','211412','211214','211232','2331112'
+            ];
+            const codes = [104]; // Start Code B
+            let checksum = 104;
+            for (let i = 0; i < clean.length; i++) {
+                const charCode = clean.charCodeAt(i);
+                const val = (charCode >= 32 && charCode <= 126) ? (charCode - 32) : 0;
+                codes.push(val);
+                checksum += val * (i + 1);
+            }
+            codes.push(checksum % 103);
+            codes.push(106); // Stop pattern
+
+            const modules = codes.map(c => CODE128_PATTERNS[c] || CODE128_PATTERNS[0]).join('');
+            let totalUnits = 0;
+            for (let i = 0; i < modules.length; i++) totalUnits += parseInt(modules[i], 10);
+
+            const unitPx = Math.max(2, Math.round(barWidth));
+            const quietZone = 20;
+            const totalW = totalUnits * unitPx + quietZone * 2;
+            const totalH = barHeight + fontSize + 28;
+
+            canvas.width = totalW;
+            canvas.height = totalH;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, totalW, totalH);
+
+            let x = quietZone;
+            for (let i = 0; i < modules.length; i++) {
+                const w = parseInt(modules[i], 10) * unitPx;
+                if (i % 2 === 0) {
+                    ctx.fillStyle = '#000000';
+                    ctx.fillRect(x, 10, w, barHeight);
+                }
+                x += w;
+            }
+            ctx.fillStyle = '#000000';
+            ctx.font = `bold ${fontSize}px monospace`;
+            ctx.textAlign = 'center';
+            ctx.fillText(clean, totalW / 2, barHeight + fontSize + 14);
+        }
+
+        function downloadBarcodeCardAsPng(codeValue, itemName, modisName) {
+            const barcodeCanvas = document.createElement('canvas');
+            renderBarcodeToCanvas(barcodeCanvas, codeValue, { height: 110, width: 2.6, fontSize: 18 });
+
+            // Compose a clean labeled PNG card so it is easy to identify in phone gallery
+            const exportCanvas = document.createElement('canvas');
+            const cardW = Math.max(420, barcodeCanvas.width + 48);
+            const cardH = barcodeCanvas.height + 92;
+            exportCanvas.width = cardW;
+            exportCanvas.height = cardH;
+
+            const ctx = exportCanvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, cardW, cardH);
+
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(2, 2, cardW - 4, cardH - 4);
+
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 18px sans-serif';
+            ctx.textAlign = 'center';
+            const safeTitle = String(itemName || codeValue).slice(0, 38);
+            ctx.fillText(safeTitle, cardW / 2, 34);
+
+            ctx.fillStyle = '#475569';
+            ctx.font = 'bold 13px sans-serif';
+            ctx.fillText(`${modisName || 'StokCek Pro'} • Siap Scan PC`, cardW / 2, 56);
+
+            const bx = Math.round((cardW - barcodeCanvas.width) / 2);
+            ctx.drawImage(barcodeCanvas, bx, 68);
+
+            exportCanvas.toBlob((blob) => {
+                if (!blob) return;
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `Barcode_${String(codeValue).replace(/[^a-zA-Z0-9_-]/g, '')}.png`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast(`Gambar Barcode_${codeValue}.png berhasil disimpan ke HP!`, 'success');
+            }, 'image/png');
+        }
+
+        function downloadActiveBarcodePng() {
+            const v = state.activeBarcodeViewer;
+            if (!v) return;
+            const codeToSave = (v.activeMode === 'plu' && v.plu) ? v.plu : (v.barcode || v.plu);
+            downloadBarcodeCardAsPng(codeToSave, v.name, v.modis);
+        }
+
+        function openBarcodeVaultModal() {
+            openModal('modalBarcodeVault');
+            renderBarcodeVaultGrid();
+        }
+
+        function renderBarcodeVaultGrid() {
+            const grid = document.getElementById('barcodeVaultGrid');
+            const query = (document.getElementById('vaultSearchInput')?.value || '').trim().toLowerCase();
+
+            const list = state.savedBarcodes.filter(b => {
+                if (!query) return true;
+                return (b.name || '').toLowerCase().includes(query) ||
+                       (b.barcode || '').toLowerCase().includes(query) ||
+                       (b.plu || '').toLowerCase().includes(query);
+            });
+
+            if (list.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center space-y-2">
+                        <p class="font-display text-sm font-extrabold text-slate-800">Belum Ada Gambar Barcode Tersimpan</p>
+                        <p class="text-xs text-slate-500">Setiap kali kamu scan barcode pakai kamera atau klik tombol "Barcode" di kartu barang, gambar barcodenya otomatis tersimpan di sini.</p>
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(b => `
+                <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-2xs flex flex-col justify-between gap-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="font-mono text-[10px] font-bold bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">PLU: ${escapeHtml(b.plu)}</span>
+                                <span class="text-[10px] font-semibold text-brand-700 bg-brand-50 px-1.5 py-0.5 rounded">${escapeHtml(b.modis)}</span>
+                            </div>
+                            <h4 class="font-bold text-xs text-slate-900 truncate mt-1">${escapeHtml(b.name)}</h4>
+                        </div>
+                        <button onclick="deleteSavedBarcode('${b.id}')" title="Hapus dari brankas" class="p-1 text-slate-400 hover:text-rose-600">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+
+                    <div onclick="openBarcodeDisplayModalById('${b.id}')" class="cursor-pointer bg-white border border-slate-200 hover:border-purple-400 rounded-xl p-2 flex flex-col items-center justify-center">
+                        <canvas id="vault_canvas_${b.id}" class="max-w-full h-auto"></canvas>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <button onclick="openBarcodeDisplayModalById('${b.id}')" class="py-2 px-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold flex items-center justify-center gap-1">
+                            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                            <span>Perbesar Scan</span>
+                        </button>
+                        <button onclick="downloadSavedBarcodeById('${b.id}')" class="py-2 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold flex items-center justify-center gap-1">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                            <span>Simpan PNG</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            list.forEach(b => {
+                const c = document.getElementById(`vault_canvas_${b.id}`);
+                if (c) renderBarcodeToCanvas(c, b.barcode || b.plu, { height: 52, width: 1.6, fontSize: 12 });
+            });
+
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function openBarcodeDisplayModalById(id) {
+            const rec = state.savedBarcodes.find(b => b.id === id);
+            if (!rec) return;
+            closeModal('modalBarcodeVault');
+            openBarcodeDisplayModal(rec);
+        }
+
+        function downloadSavedBarcodeById(id) {
+            const rec = state.savedBarcodes.find(b => b.id === id);
+            if (!rec) return;
+            downloadBarcodeCardAsPng(rec.barcode || rec.plu, rec.name, rec.modis);
+        }
+
+        function deleteSavedBarcode(id) {
+            state.savedBarcodes = state.savedBarcodes.filter(b => b.id !== id);
+            persistSavedBarcodes();
+            renderAll();
+            renderBarcodeVaultGrid();
+        }
+
+        function clearAllSavedBarcodes() {
+            state.savedBarcodes = [];
+            persistSavedBarcodes();
+            renderAll();
+            renderBarcodeVaultGrid();
+            showToast('Brankas gambar barcode dikosongkan.', 'warning');
+        }
+
+        /**
+         * ============================================================================
+         * ADD / EDIT SINGLE SKU MODAL
+         * ============================================================================
+         */
+        function openAddManualModal(prefillBarcode = '') {
+            document.getElementById('itemFormTitle').textContent = 'Tambah SKU ke Master Katalog';
+            document.getElementById('formItemId').value = '';
+            document.getElementById('formPlu').value = prefillBarcode || '';
+            document.getElementById('formBarcode').value = prefillBarcode || '';
+            document.getElementById('formName').value = '';
+            document.getElementById('formModis').value = state.modisFilter !== 'ALL' ? state.modisFilter : '';
+            document.getElementById('formPic').value = state.picFilter !== 'ALL' ? state.picFilter : '';
+            document.getElementById('formSysQty').value = '';
+            document.getElementById('formShelfQty').value = '';
+            document.getElementById('formBackQty').value = '';
+            document.getElementById('formIncomingQty').value = '0';
+            document.getElementById('formReturnCode').value = '';
+            renderExpiryBatchRows([]);
+            document.getElementById('formFlagPc').checked = false;
+            document.getElementById('formNote').value = '';
+            document.getElementById('btnDeleteItem').classList.add('hidden');
+            openModal('modalItemForm');
+        }
+
+        function openEditItemModal(itemId) {
+            const item = state.items.find(i => i.id === itemId);
+            if (!item) return;
+
+            document.getElementById('itemFormTitle').textContent = 'Edit Master SKU & Kiriman';
+            document.getElementById('formItemId').value = item.id;
+            document.getElementById('formPlu').value = item.plu;
+            document.getElementById('formBarcode').value = item.barcode || '';
+            document.getElementById('formName').value = item.name;
+            document.getElementById('formModis').value = item.modis || '';
+            document.getElementById('formPic').value = item.pic || '';
+            document.getElementById('formSysQty').value = item.sysQty !== null && item.sysQty !== undefined ? item.sysQty : '';
+            document.getElementById('formShelfQty').value = item.shelfQty !== null && item.shelfQty !== undefined ? item.shelfQty : '';
+            document.getElementById('formBackQty').value = item.backQty !== null && item.backQty !== undefined ? item.backQty : '';
+            document.getElementById('formIncomingQty').value = item.incomingQty || 0;
+            document.getElementById('formReturnCode').value = item.returnCode || '';
+            renderExpiryBatchRows(item.expiryBatches || []);
+            document.getElementById('formFlagPc').checked = Boolean(item.flagPc);
+            document.getElementById('formNote').value = item.note || '';
+            document.getElementById('btnDeleteItem').classList.remove('hidden');
+            openModal('modalItemForm');
+        }
+
+        function handleSaveItemForm(e) {
+            e.preventDefault();
+            const id = document.getElementById('formItemId').value;
+            const plu = document.getElementById('formPlu').value.trim();
+            const barcode = document.getElementById('formBarcode').value.trim() || plu;
+            const name = document.getElementById('formName').value.trim();
+            const modis = document.getElementById('formModis').value.trim() || 'Modis Umum';
+            const pic = document.getElementById('formPic').value.trim() || 'Tim Toko';
+            const sysRaw = document.getElementById('formSysQty').value;
+            const shelfRaw = document.getElementById('formShelfQty').value;
+            const backRaw = document.getElementById('formBackQty').value;
+            const incomingQty = Math.max(0, parseInt(document.getElementById('formIncomingQty').value || '0', 10) || 0);
+            const returnCode = document.getElementById('formReturnCode').value.trim().toUpperCase();
+            const expiryBatches = readExpiryBatchRows();
+            const flagPc = document.getElementById('formFlagPc').checked;
+            const note = document.getElementById('formNote').value.trim();
+
+            if (!plu || !name) return;
+
+            const sysQty = sysRaw !== '' ? Math.max(0, parseInt(sysRaw, 10)) : null;
+            const shelfQty = shelfRaw !== '' ? Math.max(0, parseInt(shelfRaw, 10)) : null;
+            const backQty = backRaw !== '' ? Math.max(0, parseInt(backRaw, 10)) : null;
+
+            if (id) {
+                const existing = state.items.find(i => i.id === id);
+                if (existing) {
+                    Object.assign(existing, {
+                        plu, barcode, name, modis, pic, sysQty, shelfQty, backQty, incomingQty, returnCode, expiryBatches, flagPc, note,
+                        isSimulation: false,
+                        lastCheckedAt: (shelfQty !== null || backQty !== null || sysQty !== null) ? Date.now() : existing.lastCheckedAt
+                    });
+                    saveItemToDB(existing);
+                }
+                showToast(`SKU ${plu} diperbarui.`, 'success');
+            } else {
+                const newItem = {
+                    id: uid(),
+                    plu, barcode, name, modis, pic, sysQty, shelfQty, backQty, incomingQty, returnCode, expiryBatches,
+                    lastSoPhysical: null,
+                    lastSoSys: null,
+                    lastSoDate: null,
+                    lastCheckedAt: (shelfQty !== null || backQty !== null || sysQty !== null) ? Date.now() : null,
+                    flagPc,
+                    isSimulation: false,
+                    note,
+                    updatedAt: Date.now()
+                };
+                state.items.unshift(newItem);
+                saveItemToDB(newItem);
+                showToast(`SKU baru "${name}" disimpan ke Master Katalog!`, 'success');
+            }
+
+            closeModal('modalItemForm');
+            renderAll();
+            if (state.activeTab === 'pc_queue') renderPcQueueView();
+        }
+
+        function deleteEditingItem() {
+            const id = document.getElementById('formItemId').value;
+            if (!id) return;
+            state.items = state.items.filter(i => i.id !== id);
+            deleteItemFromDB(id);
+            closeModal('modalItemForm');
+            renderAll();
+            showToast('SKU dihapus dari Master Katalog.', 'warning');
+        }
+
+        /**
+         * ============================================================================
+         * EXPORTS, TEAM SYNC JSON & WHATSAPP REPORTING
+         * ============================================================================
+         */
+        function exportJsonBackup() {
+            if (state.items.length === 0) {
+                showToast('Belum ada data untuk di-backup.', 'error');
+                return;
+            }
+            const payload = {
+                exportedAt: new Date().toISOString(),
+                sessionStartedAt: state.sessionStartedAt,
+                totalSku: state.items.length,
+                items: state.items
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `StokCek_Tim_${new Date().toISOString().slice(0,10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('File JSON tim berhasil diunduh! Kirim ke grup WA toko.', 'success');
+        }
+
+        function exportToCSV() {
+            if (state.items.length === 0) {
+                showToast('Belum ada data barang.', 'error');
+                return;
+            }
+            const headers = ['PLU', 'Barcode', 'Nama Barang', 'Modis', 'PIC', 'Stok Komputer', 'Fisik Rak', 'Fisik Gudang', 'Total Fisik', 'Selisih', 'SO Terakhir', 'Kiriman Masuk', 'Status', 'Catatan'];
+            const rows = state.items.map(item => {
+                const m = getItemMetrics(item);
+                const statusMap = {
+                    uncounted: 'Belum Dicek',
+                    pending_pc: 'Menunggu Cek PC',
+                    match: 'KLOP',
+                    minus: 'MINUS',
+                    plus: 'PLUS'
+                };
+                return [
+                    `"${(item.plu || '').replace(/"/g, '""')}"`,
+                    `"${(item.barcode || '').replace(/"/g, '""')}"`,
+                    `"${(item.name || '').replace(/"/g, '""')}"`,
+                    `"${(item.modis || '').replace(/"/g, '""')}"`,
+                    `"${(item.pic || '').replace(/"/g, '""')}"`,
+                    m.hasSysQty ? m.sysQty : '',
+                    m.isCounted ? m.shelf : '',
+                    m.isCounted ? m.back : '',
+                    m.isCounted ? m.totalPhysical : '',
+                    (m.isCounted && m.hasSysQty) ? m.diff : '',
+                    item.lastSoPhysical !== null && item.lastSoPhysical !== undefined ? item.lastSoPhysical : '',
+                    item.incomingQty || 0,
+                    statusMap[m.status],
+                    `"${(item.note || '').replace(/"/g, '""')}"`
+                ].join(',');
+            });
+
+            const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Rekap_SO_Master_${new Date().toISOString().slice(0,10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('File CSV (LibreOffice/Excel) berhasil diunduh!', 'success');
+        }
+
+        function copyMinusOnlyWhatsApp() {
+            const minusItems = [];
+            state.items.forEach(item => {
+                const m = getItemMetrics(item);
+                if (m.status === 'minus') minusItems.push({ item, m });
+            });
+
+            if (minusItems.length === 0) {
+                showToast('Tidak ada barang minus saat ini.', 'info');
+                return;
+            }
+
+            minusItems.sort((a, b) => a.m.diff - b.m.diff);
+            const dateStr = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+
+            let text = `*🔴 DAFTAR BARANG SELISIH MINUS (${minusItems.length} ITEM)*\n`;
+            text += `Waktu Cek: ${dateStr}\n\n`;
+            minusItems.forEach(({ item, m }, idx) => {
+                text += `${idx + 1}. *[${item.plu}] ${item.name}*\n`;
+                text += `   Modis: ${item.modis} | PC: ${m.sysQty} | Fisik: ${m.totalPhysical} -> *${m.diff} pcs*\n`;
+            });
+
+            copyToClipboardHelper(text, `Daftar ${minusItems.length} barang MINUS tersalin ke clipboard! Siap paste ke WA.`);
+        }
+
+        function copyWhatsAppSummary() {
+            if (state.items.length === 0) {
+                showToast('Belum ada data barang.', 'error');
+                return;
+            }
+
+            const dateStr = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+            let counted = 0, match = 0, minusList = [], plusList = [], queueCount = 0;
+            const picMap = {};
+
+            state.items.forEach(item => {
+                const m = getItemMetrics(item);
+                const pic = item.pic || 'Tim Toko';
+                if (!picMap[pic]) picMap[pic] = { total: 0, counted: 0, minus: 0 };
+                picMap[pic].total++;
+
+                if (item.flagPc) queueCount++;
+                if (m.isCounted) {
+                    counted++;
+                    picMap[pic].counted++;
+                    if (m.status === 'match') match++;
+                    if (m.status === 'minus') {
+                        minusList.push({ item, m });
+                        picMap[pic].minus++;
+                    }
+                    if (m.status === 'plus') {
+                        plusList.push({ item, m });
+                    }
+                }
+            });
+
+            minusList.sort((a, b) => a.m.diff - b.m.diff);
+
+            let text = `*LAPORAN STOCK OPNAME MODIS TOKO*\n`;
+            text += `Sesi: ${state.sessionStartedAt} (Update: ${dateStr})\n`;
+            text += `Master Katalog: ${state.items.length} SKU | Dicek: ${counted} SKU\n`;
+            text += `✅ Klop: ${match} | 🔴 Minus: ${minusList.length} | 🟡 Plus: ${plusList.length}\n`;
+            text += `🖥️ Antrean Cek PC: ${queueCount} PLU\n\n`;
+
+            text += `*PROGRES PER PIC:*\n`;
+            Object.entries(picMap).forEach(([pic, s]) => {
+                text += `• ${pic}: ${s.counted}/${s.total} SKU (Minus: ${s.minus})\n`;
+            });
+
+            if (minusList.length > 0) {
+                text += `\n*🔴 DAFTAR SELISIH MINUS:*\n`;
+                minusList.slice(0, 20).forEach(({ item, m }, idx) => {
+                    text += `${idx+1}. [${item.plu}] ${item.name} (${item.modis})\n   PC: ${m.sysQty} | Fisik: ${m.totalPhysical} -> *${m.diff} pcs*\n`;
+                });
+                if (minusList.length > 20) text += `_...dan ${minusList.length - 20} item minus lainnya._\n`;
+            }
+
+            copyToClipboardHelper(text, 'Laporan lengkap tersalin! Siap paste ke grup WA toko.');
+        }
+
+        function copyToClipboardHelper(text, successMsg) {
+            const helper = document.getElementById('clipboardFallback');
+            helper.value = text;
+            helper.select();
+            helper.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast(successMsg, 'success');
+            } catch (e) {
+                showToast('Gagal menyalin teks.', 'error');
+            }
+        }
+
+        let wipeTimer = null;
+        async function confirmFullWipe() {
+            const btn = document.getElementById('btnFullReset');
+            if (!state.wipeConfirmStep) {
+                state.wipeConfirmStep = true;
+                btn.innerHTML = `<span class="block text-xs font-extrabold text-rose-700">Klik Sekali Lagi untuk Hapus Semua!</span><span class="block text-[10px] text-rose-600 mt-0.5">Tindakan ini menghapus seluruh master & sesi SO.</span>`;
+                btn.classList.add('bg-rose-200', 'border-rose-500');
+                wipeTimer = setTimeout(() => {
+                    state.wipeConfirmStep = false;
+                    btn.innerHTML = `<span class="block text-xs font-extrabold">Hapus Seluruh Database</span><span class="block text-[10px] text-slate-600 mt-0.5">Kosongkan total semua master & sesi SO.</span>`;
+                    btn.classList.remove('bg-rose-200', 'border-rose-500');
+                }, 4000);
+            } else {
+                clearTimeout(wipeTimer);
+                state.wipeConfirmStep = false;
+                state.items = [];
+                await clearAllDB();
+                closeModal('modalExport');
+                renderAll();
+                showToast('Seluruh database berhasil dikosongkan.', 'warning');
+            }
+        }
+
+        /**
+         * ============================================================================
+         * RENDERING ENGINE (KPIs, EXECUTIVE SUMMARY BOARD, PAGINATED CARDS)
+         * ============================================================================
+         */
+        function renderAll() {
+            const total = state.items.length;
+            const simCount = state.items.filter(i => i.isSimulation).length;
+
+            document.getElementById('dbCapacityBadge').textContent = `${total.toLocaleString('id-ID')} SKU Master`;
+            document.getElementById('sessionDateBadge').textContent = `Sesi Aktif: ${state.sessionStartedAt}`;
+            const savedBcBadge = document.getElementById('savedBarcodeCountBadge');
+            if (savedBcBadge) savedBcBadge.textContent = state.savedBarcodes.length;
+            const headerSimBtn = document.getElementById('btnHeaderClearSim');
+            const simBanner = document.getElementById('simulationBanner');
+            if (simCount > 0) {
+                headerSimBtn.classList.remove('hidden');
+                headerSimBtn.classList.add('flex');
+                document.getElementById('simCountHeader').textContent = simCount;
+                simBanner.classList.remove('hidden');
+                document.getElementById('simBannerCount').textContent = simCount;
+            } else {
+                headerSimBtn.classList.add('hidden');
+                headerSimBtn.classList.remove('flex');
+                simBanner.classList.add('hidden');
+            }
+
+            // Blind Mode Header State
+            const blindBtn = document.getElementById('btnToggleBlind');
+            const blindIcon = document.getElementById('blindIcon');
+            const blindLabel = document.getElementById('blindLabel');
+            const blindBanner = document.getElementById('blindBanner');
+
+            if (state.blindMode) {
+                blindBtn.className = 'flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold border transition-all active:scale-95 bg-amber-500 text-slate-950 border-amber-400';
+                blindIcon.setAttribute('data-lucide', 'eye-off');
+                blindLabel.textContent = 'Stok PC: Sembunyi';
+                blindBanner.classList.remove('hidden');
+            } else {
+                blindBtn.className = 'flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold border transition-all active:scale-95 bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700';
+                blindIcon.setAttribute('data-lucide', 'eye');
+                blindLabel.textContent = 'Stok PC: Tampil';
+                blindBanner.classList.add('hidden');
+            }
+
+            // Compute Global Metrics & Collect Unique Modis/PIC lists
+            let counted = 0, match = 0, minusCount = 0, minusQty = 0, plusCount = 0, plusQty = 0, uncounted = 0, queueCount = 0;
+            const modisSet = new Set();
+            const picSet = new Set();
+
+            state.items.forEach(item => {
+                if (item.modis) modisSet.add(item.modis);
+                if (item.pic) picSet.add(item.pic);
+                if (item.flagPc) queueCount++;
+
+                const m = getItemMetrics(item);
+                if (!m.isCounted) {
+                    uncounted++;
+                } else {
+                    counted++;
+                    if (m.status === 'match') match++;
+                    else if (m.status === 'minus') {
+                        minusCount++;
+                        minusQty += m.diff;
+                    } else if (m.status === 'plus') {
+                        plusCount++;
+                        plusQty += m.diff;
+                    }
+                }
+            });
+
+            // Update KPI Cards
+            const sessionPct = total > 0 ? Math.min(100, Math.round((counted / total) * 100)) : 0;
+            document.getElementById('statTotalSku').textContent = total.toLocaleString('id-ID');
+            document.getElementById('statCounted').textContent = counted.toLocaleString('id-ID');
+            document.getElementById('statSessionPercent').textContent = `${sessionPct}%`;
+            document.getElementById('statProgressBar').style.width = `${sessionPct}%`;
+
+            document.getElementById('statMatch').textContent = match;
+            document.getElementById('statMinusCount').textContent = minusCount;
+            document.getElementById('statMinusQty').textContent = `${minusQty} pcs`;
+            document.getElementById('statPlusCount').textContent = plusCount;
+            document.getElementById('statPlusQty').textContent = `+${plusQty} pcs`;
+            document.getElementById('statQueueCount').textContent = queueCount;
+
+            // Tabs & Mobile Bar Badges
+            document.getElementById('tabBadgeAll').textContent = total;
+            document.getElementById('tabBadgeQueue').textContent = queueCount;
+            document.getElementById('mobQueueCount').textContent = queueCount;
+            document.getElementById('mobMinusCount').textContent = `${minusCount} (${minusQty})`;
+
+            // Pills
+            document.getElementById('pillAll').textContent = total;
+            document.getElementById('pillUncounted').textContent = uncounted;
+            document.getElementById('pillFlagged').textContent = queueCount;
+            document.getElementById('pillMinus').textContent = minusCount;
+            document.getElementById('pillPlus').textContent = plusCount;
+            document.getElementById('pillMatch').textContent = match;
+
+            document.querySelectorAll('.status-pill').forEach(p => {
+                const active = p.getAttribute('data-status') === state.statusFilter;
+                p.classList.toggle('ring-2', active);
+                p.classList.toggle('ring-slate-900', active);
+            });
+
+            // Render Executive Minus/Plus Summary Board
+            renderExecutiveDiscrepancyPanel();
+
+            // Populate Modis & PIC Selects + Datalists
+            populateDropdowns(Array.from(modisSet).sort(), Array.from(picSet).sort());
+
+            // Render Active Tab
+            if (state.activeTab === 'opname') renderOpnameList();
+            else if (state.activeTab === 'pc_queue') renderPcQueueView();
+            else if (state.activeTab === 'team_pic') renderTeamPicView();
+
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function renderExecutiveDiscrepancyPanel() {
+            const panel = document.getElementById('executiveDiscrepancyPanel');
+            const body = document.getElementById('executiveDiscrepancyBody');
+            const minusListEl = document.getElementById('execMinusList');
+            const plusListEl = document.getElementById('execPlusList');
+
+            if (state.blindMode) {
+                panel.classList.add('hidden');
+                return;
+            }
+
+            const minusItems = [];
+            const plusItems = [];
+
+            state.items.forEach(item => {
+                const m = getItemMetrics(item);
+                if (m.status === 'minus') minusItems.push({ item, m });
+                else if (m.status === 'plus') plusItems.push({ item, m });
+            });
+
+            if (minusItems.length === 0 && plusItems.length === 0) {
+                panel.classList.add('hidden');
+                return;
+            }
+
+            panel.classList.remove('hidden');
+            body.classList.toggle('hidden', !state.discrepancyDrawerOpen);
+            document.getElementById('drawerToggleText').textContent = state.discrepancyDrawerOpen ? 'Sembunyikan' : 'Tampilkan';
+            document.getElementById('drawerToggleIcon').setAttribute('data-lucide', state.discrepancyDrawerOpen ? 'chevron-up' : 'chevron-down');
+
+            minusItems.sort((a, b) => a.m.diff - b.m.diff);
+            plusItems.sort((a, b) => b.m.diff - a.m.diff);
+
+            document.getElementById('execMinusBadge').textContent = minusItems.length;
+            document.getElementById('execPlusBadge').textContent = plusItems.length;
+
+            if (minusItems.length === 0) {
+                minusListEl.innerHTML = `<div class="p-4 text-center text-slate-400">Belum ada barang minus.</div>`;
+            } else {
+                minusListEl.innerHTML = minusItems.map(({ item, m }) => `
+                    <div onclick="jumpToItemByPlu('${escapeHtml(item.plu)}')" class="cursor-pointer p-2.5 hover:bg-rose-50/70 flex items-center justify-between gap-2 transition-colors">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <span class="font-mono text-[10px] font-bold bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">${escapeHtml(item.plu)}</span>
+                                <span class="text-[10px] font-semibold text-slate-500 truncate">${escapeHtml(item.modis)}</span>
+                            </div>
+                            <p class="font-bold text-slate-900 truncate mt-0.5">${escapeHtml(item.name)}</p>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <span class="inline-block px-2 py-0.5 rounded-md bg-rose-600 text-white font-extrabold text-[11px]">${m.diff} pcs</span>
+                            <span class="block text-[10px] text-slate-500 mt-0.5">PC: <b>${m.sysQty}</b> | Fisik: <b>${m.totalPhysical}</b></span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            if (plusItems.length === 0) {
+                plusListEl.innerHTML = `<div class="p-4 text-center text-slate-400">Belum ada barang plus.</div>`;
+            } else {
+                plusListEl.innerHTML = plusItems.map(({ item, m }) => `
+                    <div onclick="jumpToItemByPlu('${escapeHtml(item.plu)}')" class="cursor-pointer p-2.5 hover:bg-amber-50/70 flex items-center justify-between gap-2 transition-colors">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <span class="font-mono text-[10px] font-bold bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">${escapeHtml(item.plu)}</span>
+                                <span class="text-[10px] font-semibold text-slate-500 truncate">${escapeHtml(item.modis)}</span>
+                            </div>
+                            <p class="font-bold text-slate-900 truncate mt-0.5">${escapeHtml(item.name)}</p>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <span class="inline-block px-2 py-0.5 rounded-md bg-amber-500 text-white font-extrabold text-[11px]">+${m.diff} pcs</span>
+                            <span class="block text-[10px] text-slate-500 mt-0.5">PC: <b>${m.sysQty}</b> | Fisik: <b>${m.totalPhysical}</b></span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function jumpToItemByPlu(plu) {
+            state.statusFilter = 'all';
+            state.modisFilter = 'ALL';
+            state.picFilter = 'ALL';
+            state.search = plu.toLowerCase();
+            document.getElementById('searchInput').value = plu;
+            document.getElementById('clearSearchBtn').classList.remove('hidden');
+            renderAll();
+            document.getElementById('itemsContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function populateDropdowns(modisList, picList) {
+            const modisSel = document.getElementById('filterModisSelect');
+            const prevModis = modisSel.value;
+            modisSel.innerHTML = `<option value="ALL">Semua Modis / Rak (${modisList.length})</option>` +
+                modisList.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+            modisSel.value = modisList.includes(prevModis) ? prevModis : 'ALL';
+
+            const picSel = document.getElementById('filterPicSelect');
+            const prevPic = picSel.value;
+            picSel.innerHTML = `<option value="ALL">Semua PIC (${picList.length})</option>` +
+                picList.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+            picSel.value = picList.includes(prevPic) ? prevPic : 'ALL';
+
+            document.getElementById('modisDatalist').innerHTML = modisList.map(m => `<option value="${escapeHtml(m)}">`).join('');
+            document.getElementById('picDatalist').innerHTML = picList.map(p => `<option value="${escapeHtml(p)}">`).join('');
+        }
+
+        function renderOpnameList() {
+            const container = document.getElementById('itemsContainer');
+            const emptyState = document.getElementById('emptyState');
+            const paginationBar = document.getElementById('paginationBar');
+
+            if (state.items.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                paginationBar.classList.add('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            let filtered = state.items.filter(item => {
+                if (state.modisFilter !== 'ALL' && item.modis !== state.modisFilter) return false;
+                if (state.picFilter !== 'ALL' && item.pic !== state.picFilter) return false;
+
+                const m = getItemMetrics(item);
+                if (state.statusFilter === 'uncounted' && m.isCounted) return false;
+                if (state.statusFilter === 'flagged' && !item.flagPc) return false;
+                if (state.statusFilter === 'minus' && m.status !== 'minus') return false;
+                if (state.statusFilter === 'plus' && m.status !== 'plus') return false;
+                if (state.statusFilter === 'match' && m.status !== 'match') return false;
+
+                if (state.search) {
+                    const q = state.search;
+                    const matchName = (item.name || '').toLowerCase().includes(q);
+                    const matchPlu = (item.plu || '').toLowerCase().includes(q);
+                    const matchBar = (item.barcode || '').toLowerCase().includes(q);
+                    if (!matchName && !matchPlu && !matchBar) return false;
+                }
+                return true;
+            });
+
+            // Sorting
+            if (state.sort === 'oldest_checked') {
+                filtered.sort((a, b) => (a.lastCheckedAt || 0) - (b.lastCheckedAt || 0));
+            } else if (state.sort === 'diff_asc') {
+                filtered.sort((a, b) => getItemMetrics(a).diff - getItemMetrics(b).diff);
+            } else if (state.sort === 'diff_desc') {
+                filtered.sort((a, b) => getItemMetrics(b).diff - getItemMetrics(a).diff);
+            } else if (state.sort === 'modis') {
+                filtered.sort((a, b) => (a.modis || '').localeCompare(b.modis || ''));
+            } else if (state.sort === 'name_asc') {
+                filtered.sort((a, b) => a.name.localeCompare(b.name));
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center">
+                        <p class="text-sm font-bold text-slate-700">Tidak ada barang yang cocok dengan filter ini.</p>
+                        <button onclick="state.statusFilter='all'; state.modisFilter='ALL'; state.picFilter='ALL'; clearSearch(); renderAll();" 
+                            class="mt-3 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">
+                            Reset Semua Filter
+                        </button>
+                    </div>`;
+                paginationBar.classList.add('hidden');
+                return;
+            }
+
+            // Pagination Slice
+            const totalFiltered = filtered.length;
+            const totalPages = Math.ceil(totalFiltered / PAGE_SIZE);
+            if (state.currentPage > totalPages) state.currentPage = totalPages;
+            const startIdx = (state.currentPage - 1) * PAGE_SIZE;
+            const pageItems = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+
+            paginationBar.classList.remove('hidden');
+            document.getElementById('paginationInfo').textContent = `Menampilkan ${startIdx + 1} - ${Math.min(startIdx + PAGE_SIZE, totalFiltered)} dari ${totalFiltered.toLocaleString('id-ID')} SKU`;
+            document.getElementById('btnPrevPage').disabled = state.currentPage <= 1;
+            document.getElementById('btnNextPage').disabled = state.currentPage >= totalPages;
+
+            container.innerHTML = pageItems.map(item => {
+                const m = getItemMetrics(item);
+
+                let cardBorder = 'border-slate-200 bg-white';
+                let statusBadge = `<span class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">Belum Dicek</span>`;
+                let diffDisplay = `<span class="text-xs font-semibold text-slate-400">—</span>`;
+
+                if (m.status === 'pending_pc') {
+                    cardBorder = 'border-indigo-200 bg-indigo-50/20';
+                    statusBadge = `<span class="text-[10px] font-extrabold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-md">Perlu Cek Stok PC</span>`;
+                    diffDisplay = `<span class="text-[11px] font-bold text-indigo-600">Isi Stok PC</span>`;
+                } else if (m.status === 'match') {
+                    cardBorder = 'border-emerald-300 bg-emerald-50/25';
+                    statusBadge = `<span class="text-[10px] font-extrabold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md">✓ KLOP</span>`;
+                    diffDisplay = `<span class="text-xs font-extrabold text-emerald-700">0 (Pas)</span>`;
+                } else if (m.status === 'minus') {
+                    cardBorder = 'border-rose-300 bg-rose-50/35';
+                    statusBadge = `<span class="text-[10px] font-extrabold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-md">! MINUS</span>`;
+                    diffDisplay = `<span class="text-xs sm:text-sm font-extrabold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-lg">${m.diff} pcs</span>`;
+                } else if (m.status === 'plus') {
+                    cardBorder = 'border-amber-300 bg-amber-50/35';
+                    statusBadge = `<span class="text-[10px] font-extrabold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md">+ PLUS</span>`;
+                    diffDisplay = `<span class="text-xs sm:text-sm font-extrabold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-lg">+${m.diff} pcs</span>`;
+                }
+
+                const sysStockDisplay = state.blindMode
+                    ? `<span class="inline-flex items-center gap-1 text-xs font-bold text-slate-400 bg-slate-100 px-2 py-1 rounded-lg"><i data-lucide="lock" class="w-3 h-3"></i> Hidden</span>`
+                    : (m.hasSysQty 
+                        ? `<span class="font-display text-base font-extrabold text-slate-800">${m.sysQty}</span>`
+                        : `<button onclick="openEditItemModal('${item.id}')" class="text-[11px] font-bold text-indigo-600 underline">+ Isi PC</button>`);
+
+                const varianceDisplay = state.blindMode
+                    ? `<span class="text-[10px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded">Tersembunyi</span>`
+                    : diffDisplay;
+
+                const lastHistoryBadge = (item.lastSoPhysical !== null && item.lastSoPhysical !== undefined)
+                    ? `<span class="text-[10px] font-semibold text-purple-800 bg-purple-100 border border-purple-200 px-2 py-0.5 rounded-md">SO Lalu: ${item.lastSoPhysical} (${escapeHtml(item.lastSoDate || 'sebelumnya')})</span>`
+                    : `<span class="text-[10px] text-slate-400">Pantau: ${formatRelativeDays(item.lastCheckedAt)}</span>`;
+
+                const incomingBadge = (item.incomingQty && item.incomingQty > 0)
+                    ? `<span class="text-[10px] font-bold text-emerald-800 bg-emerald-100 border border-emerald-200 px-2 py-0.5 rounded-md">+${item.incomingQty} Kiriman</span>`
+                    : '';
+                const expiry = m.expiryInfo;
+                const expiryBadge = expiry.hasData ? (() => {
+                    const cls = expiry.urgency === 'danger' ? 'expiry-danger' : expiry.urgency === 'warn' ? 'expiry-warn' : 'expiry-ok';
+                    return `<span class="expiry-badge ${cls}">⏱️ ${expiryUrgencyLabel(expiry)} • Retur ${formatDateId(expiry.returnDate)}</span>`;
+                })() : '';
+
+                return `
+                <article class="rounded-2xl border ${cardBorder} p-3 sm:p-4 shadow-2xs transition-colors">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                ${item.isSimulation ? `<span class="text-[10px] font-extrabold bg-rose-600 text-white px-1.5 py-0.5 rounded">SIMULASI</span>` : ''}
+                                <span class="font-mono text-[11px] font-bold text-slate-800 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md">PLU: ${escapeHtml(item.plu)}</span>
+                                <span class="text-[10px] font-bold text-brand-700 bg-brand-50 px-2 py-0.5 rounded-md">${escapeHtml(item.modis || 'Modis')}</span>
+                                <span class="text-[10px] font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md">${escapeHtml(item.pic || 'PIC')}</span>
+                                ${state.blindMode ? '' : statusBadge}
+                                ${lastHistoryBadge}
+                                ${incomingBadge}
+                                ${expiryBadge}
+                            </div>
+                            <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 mt-1.5 leading-snug">
+                                ${escapeHtml(item.name)}
+                            </h3>
+                            ${item.note ? `<p class="mt-1 text-[11px] font-medium text-amber-900 bg-amber-100/80 px-2 py-0.5 rounded-md inline-block">📝 ${escapeHtml(item.note)}</p>` : ''}
+                            ${expiry.hasData ? `<div class="mt-2 rounded-xl ${expiry.urgency === 'danger' ? 'bg-rose-950/70 border-rose-700' : expiry.urgency === 'warn' ? 'bg-amber-950/50 border-amber-700' : 'bg-slate-900 border-slate-700'} border px-2.5 py-2 text-[10px]">
+                                <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                                    <span class="font-extrabold text-white">Expired termuda: ${formatDateId(expiry.youngest.date)}</span>
+                                    <span class="text-slate-400">${expiry.batches.reduce((n,b)=>n+b.qty,0)} pcs tercatat</span>
+                                    <span class="font-extrabold ${expiry.urgency === 'danger' ? 'text-rose-300' : expiry.urgency === 'warn' ? 'text-amber-300' : 'text-emerald-300'}">Batas retur: ${formatDateId(expiry.returnDate)}</span>
+                                </div>
+                                <div class="mt-1 text-slate-400">${expiry.returnMonths ? `Kode ${escapeHtml(item.returnCode)} • ${expiryUrgencyLabel(expiry)}` : 'Kode retur belum diatur'}</div>
+                            </div>` : ''}
+                        </div>
+
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="openBarcodeForItemId('${item.id}')" title="Tampilkan & Simpan Gambar Barcode untuk Scan PC"
+                                class="flex items-center gap-1 px-2 py-1.5 rounded-xl text-[11px] font-extrabold bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 transition-all active:scale-95">
+                                <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
+                                <span class="hidden sm:inline">Barcode</span>
+                            </button>
+
+                            <button onclick="addQuickIncoming('${item.id}', 1)" title="Catat +1 Kiriman Barang Masuk"
+                                class="px-2 py-1.5 rounded-xl text-[11px] font-extrabold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition-all active:scale-95">
+                                +Kiriman
+                            </button>
+
+                            <button onclick="toggleFlagPc('${item.id}')" title="Tandai untuk dicek PLU-nya di komputer toko"
+                                class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold border transition-all active:scale-95 ${
+                                    item.flagPc 
+                                    ? 'bg-indigo-600 text-white border-indigo-700 shadow-xs' 
+                                    : 'bg-slate-50 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border-slate-200'
+                                }">
+                                <i data-lucide="monitor-check" class="w-3.5 h-3.5"></i>
+                                <span class="hidden sm:inline">${item.flagPc ? 'Antrean PC' : 'Cek PC'}</span>
+                            </button>
+
+                            <button onclick="openEditItemModal('${item.id}')" title="Edit SKU"
+                                class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                                <i data-lucide="pencil" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Counters & Reconciliation Bar -->
+                    <div class="mt-3 pt-2.5 border-t border-slate-100 grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-center">
+                        <!-- Display Rak Counter -->
+                        <div class="lg:col-span-4 bg-slate-50/90 p-2 rounded-xl border border-slate-200/80 flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-bold text-slate-600 pl-1">Display Rak</span>
+                            <div class="flex items-center gap-1">
+                                <button onclick="adjustQty('${item.id}', 'shelf', -1)" class="w-8 h-8 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 font-bold text-slate-700 flex items-center justify-center active:scale-90">−</button>
+                                <input type="number" min="0" value="${item.shelfQty !== null && item.shelfQty !== undefined ? item.shelfQty : ''}" placeholder="-"
+                                    onchange="setDirectQty('${item.id}', 'shelf', this.value)"
+                                    class="w-12 h-8 text-center font-display font-extrabold text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                <button onclick="adjustQty('${item.id}', 'shelf', 1)" class="w-8 h-8 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold flex items-center justify-center active:scale-90">+</button>
+                                <button onclick="adjustQty('${item.id}', 'shelf', 5)" class="px-2 h-8 rounded-lg bg-brand-100 hover:bg-brand-200 text-brand-800 text-[11px] font-extrabold active:scale-90">+5</button>
+                            </div>
+                        </div>
+
+                        <!-- Gudang / Backroom Counter -->
+                        <div class="lg:col-span-4 bg-slate-50/90 p-2 rounded-xl border border-slate-200/80 flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-bold text-slate-600 pl-1">Gudang</span>
+                            <div class="flex items-center gap-1">
+                                <button onclick="adjustQty('${item.id}', 'back', -1)" class="w-8 h-8 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 font-bold text-slate-700 flex items-center justify-center active:scale-90">−</button>
+                                <input type="number" min="0" value="${item.backQty !== null && item.backQty !== undefined ? item.backQty : ''}" placeholder="-"
+                                    onchange="setDirectQty('${item.id}', 'back', this.value)"
+                                    class="w-12 h-8 text-center font-display font-extrabold text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                <button onclick="adjustQty('${item.id}', 'back', 1)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-900 text-white font-bold flex items-center justify-center active:scale-90">+</button>
+                                <button onclick="adjustQty('${item.id}', 'back', 10)" class="px-2 h-8 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-[11px] font-extrabold active:scale-90">+10</button>
+                            </div>
+                        </div>
+
+                        <!-- Comparison Summary Strip -->
+                        <div class="lg:col-span-4 grid grid-cols-3 gap-1.5 bg-white p-2 rounded-xl border border-slate-200 text-center items-center">
+                            <div>
+                                <span class="block text-[9px] font-bold uppercase text-slate-400">Stok PC</span>
+                                ${sysStockDisplay}
+                            </div>
+                            <div class="border-x border-slate-100">
+                                <span class="block text-[9px] font-bold uppercase text-slate-400">Total Fisik</span>
+                                <span class="font-display text-base font-extrabold ${m.isCounted ? 'text-brand-700' : 'text-slate-300'}">
+                                    ${m.isCounted ? m.totalPhysical : '—'}
+                                </span>
+                            </div>
+                            <div>
+                                <span class="block text-[9px] font-bold uppercase text-slate-400">Selisih</span>
+                                ${varianceDisplay}
+                            </div>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function renderPcQueueView() {
+            const container = document.getElementById('pcQueueContainer');
+            const queued = state.items
+                .filter(i => i.flagPc)
+                .sort((a, b) => (a.modis || '').localeCompare(b.modis || '') || (a.plu || '').localeCompare(b.plu || ''));
+
+            if (queued.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-3xl border border-slate-200 p-8 sm:p-12 text-center space-y-3">
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
+                            <i data-lucide="check-check" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-extrabold text-slate-900">Antrean Cek PLU Komputer Kosong</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
+                            Saat hitung fisik di rak, cukup klik tombol <b>"Cek PC"</b> pada item yang stoknya menipis, berubah drastis dari SO terakhir, atau mencurigakan. Item tersebut akan berkumpul rapi di sini.
+                        </p>
+                    </div>`;
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = queued.map((item, idx) => {
+                const m = getItemMetrics(item);
+                let diffChip = `<span class="text-xs font-bold text-slate-400">Menunggu angka PC</span>`;
+                if (m.isCounted && m.hasSysQty) {
+                    if (m.diff === 0) diffChip = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">KLOP (0)</span>`;
+                    else if (m.diff < 0) diffChip = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">MINUS ${m.diff}</span>`;
+                    else diffChip = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-extrabold">PLUS +${m.diff}</span>`;
+                }
+
+                return `
+                <div class="bg-white rounded-2xl border-2 border-indigo-200 p-3.5 sm:p-4 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div class="space-y-1 min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="w-6 h-6 rounded-lg bg-indigo-900 text-white text-xs font-extrabold flex items-center justify-center">${idx + 1}</span>
+                            <span class="font-mono text-sm font-extrabold text-indigo-950 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-lg select-all">PLU: ${escapeHtml(item.plu)}</span>
+                            <span class="text-xs font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md">${escapeHtml(item.modis)}</span>
+                            ${item.lastSoPhysical !== null && item.lastSoPhysical !== undefined ? `<span class="text-[11px] font-bold text-purple-800 bg-purple-100 px-2 py-0.5 rounded-md">SO Lalu: ${item.lastSoPhysical}</span>` : ''}
+                        </div>
+                        <h3 class="font-display text-base font-extrabold text-slate-900">${escapeHtml(item.name)}</h3>
+                        <p class="text-xs text-slate-600">
+                            Fisik Terhitung: <b class="text-slate-900">${m.isCounted ? m.totalPhysical + ' pcs' : 'Belum dihitung'}</b> 
+                            (Rak: ${m.shelf}, Gudang: ${m.back})
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5 shrink-0 bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
+                        <div>
+                            <label class="block text-[10px] font-extrabold uppercase text-indigo-900 mb-1">Input Stok PC:</label>
+                            <input type="number" min="0" value="${item.sysQty !== null && item.sysQty !== undefined ? item.sysQty : ''}" placeholder="0"
+                                onchange="updateSysQtyFromQueue('${item.id}', this.value)"
+                                class="w-24 h-10 text-center font-display text-base font-extrabold bg-white border-2 border-indigo-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                        </div>
+
+                        <div class="px-2 text-center">
+                            <span class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Hasil</span>
+                            ${diffChip}
+                        </div>
+
+                        <button onclick="openBarcodeForItemId('${item.id}')" title="Tampilkan Gambar Barcode untuk ditembak Scanner PC"
+                            class="h-10 px-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm active:scale-95">
+                            <i data-lucide="qr-code" class="w-4 h-4"></i>
+                            <span>Barcode</span>
+                        </button>
+
+                        <button onclick="completeQueueItem('${item.id}')" 
+                            class="h-10 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm active:scale-95">
+                            <i data-lucide="check" class="w-4 h-4"></i>
+                            <span>Selesai</span>
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function renderTeamPicView() {
+            const picGrid = document.getElementById('picStatsGrid');
+            const modisBody = document.getElementById('modisBreakdownBody');
+
+            if (state.items.length === 0) {
+                picGrid.innerHTML = `<p class="text-xs text-slate-500 col-span-full">Belum ada data barang yang di-import.</p>`;
+                modisBody.innerHTML = '';
+                return;
+            }
+
+            const picStats = {};
+            const modisStats = {};
+
+            state.items.forEach(item => {
+                const pic = item.pic || 'Tim Toko';
+                const modis = item.modis || 'Modis Umum';
+                const m = getItemMetrics(item);
+
+                if (!picStats[pic]) picStats[pic] = { total: 0, counted: 0, minus: 0, plus: 0, modisSet: new Set() };
+                picStats[pic].total++;
+                picStats[pic].modisSet.add(modis);
+                if (m.isCounted) {
+                    picStats[pic].counted++;
+                    if (m.status === 'minus') picStats[pic].minus++;
+                    if (m.status === 'plus') picStats[pic].plus++;
+                }
+
+                const modisKey = `${modis}|||${pic}`;
+                if (!modisStats[modisKey]) modisStats[modisKey] = { modis, pic, total: 0, counted: 0, minus: 0, plus: 0 };
+                modisStats[modisKey].total++;
+                if (m.isCounted) {
+                    modisStats[modisKey].counted++;
+                    if (m.status === 'minus') modisStats[modisKey].minus++;
+                    if (m.status === 'plus') modisStats[modisKey].plus++;
+                }
+            });
+
+            picGrid.innerHTML = Object.entries(picStats).map(([pic, s]) => {
+                const pct = s.total > 0 ? Math.round((s.counted / s.total) * 100) : 0;
+                return `
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-xl bg-slate-900 text-white font-display font-extrabold text-xs flex items-center justify-center">
+                                ${escapeHtml(pic.slice(0, 2).toUpperCase())}
+                            </div>
+                            <div>
+                                <h3 class="font-display font-extrabold text-sm text-slate-900">${escapeHtml(pic)}</h3>
+                                <p class="text-[11px] text-slate-500">${s.modisSet.size} Modis ditangani</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-extrabold text-brand-700 bg-brand-100 px-2 py-0.5 rounded-lg">${pct}%</span>
+                    </div>
+
+                    <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                        <div class="bg-brand-600 h-full rounded-full" style="width: ${pct}%"></div>
+                    </div>
+
+                    <div class="flex items-center justify-between text-[11px] font-semibold text-slate-600 pt-1">
+                        <span>Dicek: <b>${s.counted}/${s.total}</b></span>
+                        <span class="text-rose-600 font-bold">Minus: ${s.minus}</span>
+                        <span class="text-amber-600 font-bold">Plus: ${s.plus}</span>
+                    </div>
+                </div>`;
+            }).join('');
+
+            modisBody.innerHTML = Object.values(modisStats).sort((a, b) => a.modis.localeCompare(b.modis)).map(m => `
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(m.modis)}</td>
+                    <td class="py-2.5 px-3 text-slate-600">${escapeHtml(m.pic)}</td>
+                    <td class="py-2.5 px-3 text-center font-bold">${m.total}</td>
+                    <td class="py-2.5 px-3 text-center font-bold text-brand-700">${m.counted}</td>
+                    <td class="py-2.5 px-3 text-center font-extrabold text-rose-600">${m.minus}</td>
+                    <td class="py-2.5 px-3 text-center font-extrabold text-amber-600">${m.plus}</td>
+                    <td class="py-2.5 px-3 text-right">
+                        <button onclick="state.modisFilter='${escapeHtml(m.modis)}'; switchMainTab('opname'); renderAll();" 
+                            class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold">
+                            Buka Rak
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        /**
+         * ============================================================================
+         * MODAL & TOAST UTILITIES
+         * ============================================================================
+         */
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const colors = {
+                success: 'bg-emerald-900 text-white border-emerald-700',
+                error: 'bg-rose-900 text-white border-rose-700',
+                warning: 'bg-amber-900 text-white border-amber-700',
+                info: 'bg-slate-900 text-white border-slate-700'
+            };
+            const icons = {
+                success: 'check-circle',
+                error: 'alert-circle',
+                warning: 'alert-triangle',
+                info: 'info'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-xl text-xs font-semibold transition-all duration-300 transform translate-y-0 opacity-100 ${colors[type] || colors.info}`;
+            toast.innerHTML = `
+                <i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 shrink-0"></i>
+                <span class="leading-snug">${escapeHtml(message)}</span>
+            `;
+
+            container.appendChild(toast);
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3400);
+        }
+    </script>
+</body>
+</html>
